@@ -16,17 +16,27 @@ function findDisplayedRecord(source, displayed, gameId) {
       : record.saveOffset === displayed?.saveOffset));
 }
 
+// Shiny status needs (TID ^ SID ^ PID high ^ PID low) < 8; anything else is not shiny.
+// The personality value's low byte also decides gender (against the species ratio) and
+// bit 0 decides the ability slot when HGSS refreshes it (e.g. on evolution), so that
+// byte is kept exactly. The other 8 bits of the low half and the allowed XOR value are
+// searched for a candidate that also keeps the nature (PID % 25).
 function findGen4Personality(logical, shiny) {
   const originalPid = readUint32(logical, 0);
   const trainerXor = readUint16(logical, 0x0C) ^ readUint16(logical, 0x0E);
-  const targetXor = shiny ? 0 : 8;
+  const lowByte = originalPid & 0xFF;
+  const originalMiddle = (originalPid >>> 8) & 0xFF;
   const nature = originalPid % 25;
-  for (let low = 0; low <= 0xFFFF; low++) {
-    const high = low ^ trainerXor ^ targetXor;
-    const candidate = (((high << 16) | low) >>> 0);
-    if (candidate % 25 === nature) return candidate;
+  const targetXors = shiny ? [0, 1, 2, 3, 4, 5, 6, 7] : [8, 9, 10, 11, 12, 13, 14, 15];
+  for (const targetXor of targetXors) {
+    for (let step = 0; step < 256; step++) {
+      const low = (((originalMiddle + step) & 0xFF) << 8) | lowByte;
+      const high = low ^ trainerXor ^ targetXor;
+      const candidate = (((high << 16) | low) >>> 0);
+      if (candidate % 25 === nature) return candidate;
+    }
   }
-  throw new Error('No personality value could preserve this Pokémon’s nature.');
+  throw new Error('No personality value could preserve this Pokémon’s nature, gender and ability slot.');
 }
 
 function writeGen3Region(output, sectors, firstId, lastId, logicalOffset, record) {
@@ -117,6 +127,9 @@ export function setPokemonShiny(input, displayed, desiredShiny) {
     const after = decryptGen4Record(output.subarray(offset, offset + length), actual.recordKind === 'party');
     if (pokemonChecksum(after) !== readUint16(after, 6) || readUint32(after, 0) !== nextPid) {
       throw new Error('The updated Pokémon record failed checksum validation. No save was changed.');
+    }
+    if ((nextPid & 0xFF) !== (readUint32(before, 0) & 0xFF)) {
+      throw new Error('The new personality value would change gender or ability slot. No save was changed.');
     }
     for (let i = 0; i < before.length; i++) {
       if (![0,1,2,3,6,7].includes(i) && before[i] !== after[i]) throw new Error('Unrelated Pokémon data changed. No save was changed.');

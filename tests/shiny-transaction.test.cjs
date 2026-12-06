@@ -86,3 +86,38 @@ test('Platinum can turn an existing shiny Pokémon off and back on without chang
   assert.equal(reloaded.party.find(p=>p.slot===shiny.slot).shiny,true);
   assert.deepEqual(bytes,original);
 });
+
+// Regression: the Gen IV editor used to take the first personality value that kept the
+// nature, which forced the low byte into 0-24. That changed the gender derived from the
+// personality value and the ability slot HGSS derives from PID bit 0 (e.g. on evolution).
+test('Generation IV shiny edits keep the personality low byte (gender and ability slot) and nature',async()=>{
+  const fs=require('node:fs'),path=require('node:path');
+  const {detectSave}=await import('../js/saves/index.js');
+  const {setPokemonShiny}=await import('../js/saves/shiny-transaction.js');
+  const {PLATINUM_READER}=await import('../js/data/games/platinum/reader-reference.js');
+  const pidGender=(pid,species)=>{const ratio=PLATINUM_READER.species[species].genderRatio;
+    return ratio===255?'genderless':ratio===254?'female':ratio===0?'male':(pid&255)<ratio?'female':'male';};
+  const find=(save,record)=>[...save.party,...save.storage.boxes.flatMap(box=>box.pokemon)]
+    .find(p=>!p.empty&&p.recordKind===record.recordKind&&p.saveOffset===record.saveOffset);
+  let toggled=0;
+  for(const name of ['early','middle','postgame']){
+    const bytes=new Uint8Array(fs.readFileSync(path.join(__dirname,`fixtures/gen4/platinum/${name}.sav`))),original=bytes.slice();
+    const loaded=detectSave(bytes);assert.equal(loaded.valid,true,loaded.reason);
+    const records=[...loaded.party,...loaded.storage.boxes.flatMap(box=>box.pokemon)].filter(p=>!p.empty&&p.checksumValid);
+    assert.ok(records.length>0,name);
+    for(const record of records){
+      const flippedBytes=setPokemonShiny(bytes,record,!record.shiny),flipped=find(detectSave(flippedBytes),record);
+      assert.equal(flipped.shiny,!record.shiny,`${name} ${record.saveOffset}`);
+      assert.equal(flipped.personality&255,record.personality&255,'low byte must be kept');
+      assert.equal(pidGender(flipped.personality,flipped.speciesId),pidGender(record.personality,record.speciesId));
+      assert.equal(flipped.natureId,record.natureId);assert.equal(flipped.abilityId,record.abilityId);
+      assert.equal(flipped.genderId,record.genderId);assert.deepEqual(flipped.ivs,record.ivs);
+      const backBytes=setPokemonShiny(flippedBytes,flipped,record.shiny),back=find(detectSave(backBytes),record);
+      assert.equal(back.shiny,record.shiny);assert.equal(back.personality&255,record.personality&255);
+      assert.equal(back.natureId,record.natureId);
+      toggled++;
+    }
+    assert.deepEqual(bytes,original);
+  }
+  assert.ok(toggled>=10,'expected every fixture Pokémon to be exercised');
+});

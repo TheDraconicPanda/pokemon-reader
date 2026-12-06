@@ -2,7 +2,8 @@
 
 ## Browser Emulator — B1 prototype 0.1.1
 
-Open **Emulator** in the shared menu to run the local browser DS prototype. B1.1
+Open **Emulator** in the shared menu; it opens the standalone Emulator site
+(<https://thedraconicpanda.github.io/Emulator/>) in a new tab. B1.1
 adds rotating automatic full-state recovery checkpoints and one overwriteable
 Quick Save slot, separately stored from cartridge `.sav` data. Periodic captures
 do not depend on the game's in-game Save command; a pause/background event also
@@ -17,7 +18,24 @@ storage. iPhone crash/relaunch, long-background, save-state stutter, raw save
 Reader import, performance and battery acceptance remain pending; see the
 [B1 guide and evidence](docs/browser-b1.md).
 
-The shared Reader suite is v0.27.8.
+The shared Reader suite is v0.27.9.
+
+## Generation IV Shiny personality fix — v0.27.9
+
+SoulSilver and Platinum Shiny edits now keep the personality value's low byte
+exactly, as well as the nature. That byte decides gender (against the species
+ratio) and, through bit 0, the ability slot HGSS applies when it refreshes an
+ability, for example on evolution. v0.27.8 searched from the lowest values and
+could change both; the stored gender and ability fields were not rewritten, so
+the difference could surface later. A save exported with v0.27.8 may therefore
+contain a Pokémon whose personality-derived gender or ability slot differs from
+the original. Re-editing such a Pokémon with v0.27.9 does not restore the old
+value because the original is not recorded in the save. LeafGreen editing is
+unchanged. Automated coverage runs every Pokémon in the three Platinum fixtures
+in both directions; real in-game validation remains separate.
+
+The menu's **Emulator** link points to the standalone Emulator site, and the
+version labels of Reader, Planner, Atlas, Pokédex, Trade and Safari now match.
 
 ## Shiny status editor — v0.27.8
 
@@ -102,7 +120,7 @@ Actual signing, player-save/game compatibility, lifecycle/offload and iPhone
 performance/battery acceptance remain deferred; melonDS is provisional. Reader
 and encounter tools work offline; Safari's optional area screenshots remain
 online references. The native bundle now includes Browser B1 and Trade; the
-updated native checks are pending the hosted build. The web Reader is **0.27.7**.
+updated native checks are pending the hosted build. The web Reader is **0.27.9**.
 E5 is the integrated release
 and device-acceptance milestone, on a new request. Emulator fast-forward, live
 data and desktop/browser emulation remain outside v1. See the [finite plan](docs/iphone-emulator-v1-plan.md).

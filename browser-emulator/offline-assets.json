@@ -1,5 +1,5 @@
 {
-  "version": "b1-88431cae97e8d9ba",
+  "version": "b1-5bebf044246e2527",
   "files": [
     "./",
     "index.html",
@@ -64,7 +64,7 @@
     "vendor/reader/js/data/games/soulsilver/safari-mechanics.js": "1318b5c77e5a7dcf9816fd626cfef7e6606ead3d730308db7dd9fc0d11b34cae",
     "vendor/reader/js/saves/leafgreen.js": "66f218a129d2ee54ebf8f0f31c0462311c137aa77655742dbbabcfd776d474ff",
     "vendor/reader/js/saves/gen3-sectors.js": "81ebc0354177223e718d606b23163a23e67105edfc28deb4d8257fe5f9005932",
-    "vendor/reader/js/saves/gen3-pokemon.js": "83a9fb0c3605964666f85d2de358324bad9f0c358bfa88fefe4afdcc74316954",
+    "vendor/reader/js/saves/gen3-pokemon.js": "7447ad1e962dc8febb14faf5921344b4cffd5aadb424bc5e6f51e7d35847a67a",
     "vendor/reader/js/data/games/leafgreen/reader-reference.js": "25fce0e49336e1a40fdd942370953ca9f891d8669b461d6a1ee424d835b84145"
   }
 }

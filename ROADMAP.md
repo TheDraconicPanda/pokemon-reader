@@ -1,3 +1,13 @@
+# Audit fixes — v0.27.9
+
+- [x] Gen IV Shiny editor keeps the personality low byte (gender, HGSS ability slot) and nature; regression test covers all Platinum fixture Pokémon in both directions.
+- [x] Update the two Atlas browser tests for the standalone Emulator menu link (external, new tab); in-app links stay under the Pages path.
+- [x] Resync the vendorized Reader parser copy in `browser-emulator/` with `js/saves/`.
+- [x] Regenerate the committed Atlas coverage report so `validate:atlas --check-committed` passes.
+- [x] Align visible version labels across Reader, Planner, Atlas, Pokédex, Trade and Safari.
+- [ ] Publish and confirm the Pages deployment.
+- [ ] Real-save/in-game validation of Gen IV Shiny edits (gender and ability after evolution).
+
 # Browser Emulator — B1 prototype
 
 - [x] Add a browser-only full-state bridge to the pinned melonDS serializer; keep native iOS implementation untouched.

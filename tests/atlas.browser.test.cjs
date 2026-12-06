@@ -17,7 +17,7 @@ test('LeafGreen Reader confirms once, preserves fourteen-box profiles, and shows
     await evaluate(`new Promise((resolve,reject)=>{const r=indexedDB.deleteDatabase('pokemon-reader-adventures');r.onsuccess=()=>resolve(true);r.onerror=()=>reject(r.error);})`);
     await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});
     await command('Page.navigate',{url:baseURL+'/'});
-    await until(()=>evaluate(`document.querySelector('#app-version')?.textContent === '0.27.8'`),'Reader initialization');
+    await until(()=>evaluate(`document.querySelector('#app-version')?.textContent === '0.27.9'`),'Reader initialization');
     await evaluate(`globalThis.leafgreenConfirmations=0;window.confirm=()=>{leafgreenConfirmations++;return true;}`);
     await uploadFixture({valid:true},true,leafgreenFixture(),'English LeafGreen.sav');
     assert.equal(await evaluate('leafgreenConfirmations'),1);
@@ -312,7 +312,7 @@ test("audited sources, Tunnel alias, and the Route 35 shortcut are usable", asyn
 test("encounter sections remain populated and release labels agree", async () => {
   await atlas();
   const result = await evaluate(`({
-    version: document.title.includes('v0.27.8') && document.querySelector('.eyebrow').textContent.includes('v0.27.8'),
+    version: document.title.includes('v0.27.9') && document.querySelector('.eyebrow').textContent.includes('v0.27.9'),
     safari: new Set(Array.from(Array.from(document.querySelectorAll('.location-card')).find(c => c.querySelector('h2').textContent === 'Safari Zone').querySelectorAll('.encounter-entry'),r=>r.dataset.encounterIndex)).size,
     route32: new Set(Array.from(Array.from(document.querySelectorAll('.location-card')).find(c => c.querySelector('h2').textContent === 'Route 32').querySelectorAll('.encounter-entry'),r=>r.dataset.encounterIndex)).size
   })`);
@@ -320,16 +320,16 @@ test("encounter sections remain populated and release labels agree", async () =>
   assert.equal(result.safari, 339);
   assert.equal(result.route32, 33);
   const html = await readFile(path.join(root, "index.html"), "utf8");
-  assert.match(html, /<title>Pokémon Reader — v0\.27\.8<\/title>/);
+  assert.match(html, /<title>Pokémon Reader — v0\.27\.9<\/title>/);
   await command("Page.navigate", { url: `${baseURL}/` });
-  await until(() => evaluate(`document.querySelector('#app-version')?.textContent === '0.27.8'`), "Save reader did not initialize");
-  assert.equal(await evaluate("document.title"), "Pokémon Reader — v0.27.8");
+  await until(() => evaluate(`document.querySelector('#app-version')?.textContent === '0.27.9'`), "Save reader did not initialize");
+  assert.equal(await evaluate("document.title"), "Pokémon Reader — v0.27.9");
   assert.deepEqual(exceptions, []);
 });
 
 test("Reader rejects an invalid save without crashing", async () => {
   await command("Page.navigate", { url: `${baseURL}/` });
-  await until(() => evaluate(`document.querySelector('#app-version')?.textContent === '0.27.8'`), "Reader did not initialize");
+  await until(() => evaluate(`document.querySelector('#app-version')?.textContent === '0.27.9'`), "Reader did not initialize");
   await evaluate(`(() => {
     const transfer = new DataTransfer();
     transfer.items.add(new File([new Uint8Array(16)], 'invalid-test.sav'));
@@ -390,7 +390,7 @@ test("Reader dashboard routes, themes, and mobile layout work", async () => {
 async function fixtureReader(data = fixture(), bytes = null, realParser = false, fileName = "ui-fixture.sav") {
   await command('Fetch.enable', {patterns:[...(realParser?[]:[{urlPattern:'*/js/saves/soulsilver.js'}]),{urlPattern:'https://pokeapi.co/*'}]});
   await command('Page.navigate', {url:baseURL + '/'});
-  await until(() => evaluate(`document.querySelector('#app-version')?.textContent === '0.27.8'`), 'Reader did not initialize');
+  await until(() => evaluate(`document.querySelector('#app-version')?.textContent === '0.27.9'`), 'Reader did not initialize');
   await uploadFixture(data, true, bytes, fileName);
 }
 async function uploadFixture(data, separateAdventure = true, bytes = null, fileName = "ui-fixture.sav") {
@@ -643,7 +643,7 @@ test('Details show Generation IV types, nature modifiers, and unavailable PC bat
 
 test('Ribbons replace the old status row and Load Save resets to the welcome screen', async () => {
   await command('Page.navigate',{url:baseURL+'/'});
-  await until(() => evaluate(`document.querySelector('#app-version')?.textContent === '0.27.8'`),'Reader ready');
+  await until(() => evaluate(`document.querySelector('#app-version')?.textContent === '0.27.9'`),'Reader ready');
   assert.equal(await evaluate(`document.querySelector('.header-actions, #dashboard-save-status, #game-value')`),null);
   assert.equal(await evaluate(`document.querySelector('.secondary-nav').firstElementChild.id`),'load-save');
   assert.equal(await evaluate(`document.querySelector('.secondary-nav').lastElementChild.id`),'settings-toggle');
@@ -827,7 +827,7 @@ test('Reader views stay unavailable before loading, after invalid files, and aft
 
 test('Top ribbon links and actions share the same vertical alignment', async () => {
   await command('Page.navigate',{url:baseURL+'/'});
-  await until(() => evaluate(`document.querySelector('#app-version')?.textContent === '0.27.8'`),'Reader ready');
+  await until(() => evaluate(`document.querySelector('#app-version')?.textContent === '0.27.9'`),'Reader ready');
   for (const width of [320,390,768,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<800});
     const centers=await evaluate(`Array.from(document.querySelector('.secondary-nav').children,control=>{const rect=control.getBoundingClientRect();return rect.y+rect.height/2;})`);
@@ -1438,7 +1438,9 @@ test('Adventure restoration, menu links and profile controls work under the GitH
   await until(()=>evaluate(`document.querySelector('.app')?.dataset.saveLoaded==='true'`),'Restore beneath Pages repository path');
   assert.equal(await evaluate(`document.querySelector('app-menu a[href*="team-planner"]').pathname`),'/pokemon-reader/team-planner/');
   assert.equal(await evaluate(`document.querySelector('app-menu a[href*="atlas"]').pathname`),'/pokemon-reader/atlas/');
-  assert.equal(await evaluate(`document.querySelector('app-menu a[href*="browser-emulator/"]').pathname`),'/pokemon-reader/browser-emulator/');
+  // Emulator is a separate standalone site (shared menu, new tab), not a path under this repository.
+  assert.deepEqual(await evaluate(`(()=>{const a=document.querySelector('app-menu a[href^="https://thedraconicpanda.github.io/Emulator/"]');return a&&{href:a.href,target:a.target,rel:a.rel}})()`),
+    {href:'https://thedraconicpanda.github.io/Emulator/',target:'_blank',rel:'noopener'});
   assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true);
   await evaluate(`document.querySelector('#load-save').click()`);
   assert.equal(await evaluate(`document.querySelector('#upload-area').hidden`),false);
@@ -2353,9 +2355,11 @@ test('Integrated Pages-path journey keeps two adventures intact across all four 
      await until(()=>evaluate(`document.querySelector('.location-card [data-species-id="19"] .caught-indicator')`),'Atlas caught flag shared');
     }
     if(tool==='pokedex')await until(()=>evaluate(`document.body.dataset.referenceReady==='true'`),'Reference ready');
-    const state=await evaluate(`({theme:document.documentElement.dataset.theme,fit:document.documentElement.scrollWidth<=innerWidth,links:[...document.querySelectorAll('app-menu a')].map(a=>a.pathname),current:[...document.querySelectorAll('app-menu [aria-current="page"]')].map(a=>a.textContent)})`);
+    const state=await evaluate(`({theme:document.documentElement.dataset.theme,fit:document.documentElement.scrollWidth<=innerWidth,links:[...document.querySelectorAll('app-menu a')].map(a=>({path:a.pathname,href:a.href,external:a.origin!==location.origin})),current:[...document.querySelectorAll('app-menu [aria-current="page"]')].map(a=>a.textContent)})`);
     assert.equal(state.theme,theme);assert.equal(state.fit,true,`${tool} ${width} ${theme}`);
-    assert.ok(state.links.every(link=>link.startsWith('/pokemon-reader/')));
+    // Every in-app link stays under the Pages repository path; the only external link is the standalone Emulator site.
+    assert.ok(state.links.filter(link=>!link.external).every(link=>link.path.startsWith('/pokemon-reader/')));
+    assert.deepEqual(state.links.filter(link=>link.external).map(link=>link.href),['https://thedraconicpanda.github.io/Emulator/']);
     if(tool!=='reader')assert.equal(state.current.length,1);
     if(process.env.INTEGRATION_SCREENSHOT_DIR&&[320,1440].includes(width)){
      const shot=await command('Page.captureScreenshot',{format:'png'});await require('node:fs/promises').writeFile(path.join(process.env.INTEGRATION_SCREENSHOT_DIR,`${tool}-${theme}-${width}.png`),Buffer.from(shot.data,'base64'));
@@ -2917,7 +2921,7 @@ test('Safari reads a constructed binary through Reader, restores fields and pres
  const {safariSave}=require('./fixtures/safari/save.cjs');const {bytes}=safariSave();
  await command('Fetch.disable');await command('Fetch.enable',{patterns:[{urlPattern:'https://pokeapi.co/*'}]});
  await command('Page.navigate',{url:baseURL+'/#overview'});
- await until(()=>evaluate(`document.querySelector('#app-version')?.textContent==='0.27.8'`),'Real Reader ready');
+ await until(()=>evaluate(`document.querySelector('#app-version')?.textContent==='0.27.9'`),'Real Reader ready');
  const payload=Buffer.from(bytes).toString('base64');
  await evaluate(`(()=>{const data=Uint8Array.from(atob('${payload}'),c=>c.charCodeAt(0));const files=new DataTransfer();files.items.add(new File([data],'constructed-safari.sav'));const input=document.querySelector('#save-file');input.files=files.files;input.dispatchEvent(new Event('change'));})()`);
  await until(()=>evaluate(`(async()=>{const a=await import('/js/adventures.js');return (await a.getActiveProfile())?.snapshot.safari?.layout?.[0]===11;})()`),'Parsed Safari persisted by Reader');
@@ -3141,7 +3145,7 @@ test('Kanto uses save registrations, National species links and every map choice
 test('Platinum loads PKHeX binary fixtures through shared Reader on phones and desktop and restores an isolated profile',async()=>{
  const raw=await readFile(path.join(root,'tests/fixtures/gen4/platinum/postgame.sav'));
  await command('Fetch.disable');await command('Page.navigate',{url:baseURL+'/'});
- await until(()=>evaluate(`document.querySelector('#app-version')?.textContent==='0.27.8'`),'Reader initialized');
+ await until(()=>evaluate(`document.querySelector('#app-version')?.textContent==='0.27.9'`),'Reader initialized');
  await evaluate(`document.querySelector('#new-adventure').checked=true;(()=>{const f=new DataTransfer();f.items.add(new File([Uint8Array.from(atob('${raw.toString('base64')}'),c=>c.charCodeAt(0))],'wrong-soulsilver-name.sav'));const input=document.querySelector('#save-file');input.files=f.files;input.dispatchEvent(new Event('change'));})()`);
  await until(()=>evaluate(`document.querySelector('#file-status').classList.contains('success')`),'Platinum read');
  assert.equal(await evaluate(`document.querySelector('#trainer-name-value').textContent`),'Cynthia');
