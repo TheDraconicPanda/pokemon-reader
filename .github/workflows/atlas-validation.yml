@@ -21,7 +21,7 @@ jobs:
       - name: Install test dependencies
         timeout-minutes: 3
         run: npm ci --no-audit --no-fund --fetch-retries=1 --fetch-timeout=30000
-      - name: Regenerate and validate both games and committed reports
+      - name: Validate deterministic coverage and this CI run
         run: npm run validate:atlas -- --check-committed
       - name: Preserve the generated report and test evidence
         if: always()
@@ -34,3 +34,4 @@ jobs:
             docs/platinum-encounter-comparison.json
             docs/platinum-source-decisions.json
             work/atlas-validation.tap
+            work/atlas-validation.json

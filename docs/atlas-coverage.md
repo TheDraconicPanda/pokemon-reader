@@ -8,20 +8,26 @@ npm ci
 npm run validate:atlas
 ```
 
-Set `CHROMIUM_PATH` if the browser is not named `chromium`. Validation regenerates
-`docs/atlas-coverage.json`, runs the complete automated suite, writes the TAP log
-to ignored `work/atlas-validation.tap`, and exits nonzero on any mandatory failure.
-It does not need network access or a real save. A missing browser/server capability
-is a failed validation, never a skipped pass. `--report-only` provides diagnostic
-data but intentionally cannot satisfy the automated-test completion condition.
+Set `CHROMIUM_PATH` if the browser is not named `chromium`. Validation regenerates the deterministic coverage report
+`docs/atlas-coverage.json` and writes per-run evidence to ignored
+`work/atlas-validation.json` plus the TAP log at `work/atlas-validation.tap`.
+The committed report contains Atlas coverage, integrity findings and input
+fingerprints only; it does not contain machine-specific test counts, timestamps
+or the result of a particular CI run.
 
-Commit the regenerated report whenever Atlas data, relevant code, test inputs or
-reference authorities change. CI uses `--check-committed`: it regenerates and runs
-tests, then rejects stale committed coverage/input fingerprints. Test timestamps
-and TAP hashes may differ between environments; they are excluded from the stale
-comparison. Both the report and test evidence are uploaded as a CI artifact on
-success or failure. CI bounds dependency installation to three minutes and the
-whole job to ten minutes; an installer/network failure is not an Atlas pass.
+The complete automated suite is always run unless `--report-only` is supplied.
+A missing browser/server capability is a failed validation, never a skipped pass.
+The separate validation result records the actual test command, timestamps,
+pass/fail/skip counts, TAP fingerprint, stale-report result and final completion
+gate. CI uses `--check-committed` to compare deterministic coverage/input
+fingerprints while keeping run-specific failures out of the committed report.
+Both reports and test evidence are uploaded as a CI artifact on success or failure.
+CI bounds dependency installation to three minutes and the whole job to ten
+minutes; an installer/network failure is not an Atlas pass.
+
+Commit `docs/atlas-coverage.json` whenever Atlas data, relevant code, test inputs
+or reference authorities change. Test timestamps and outcomes belong only to the
+per-run validation artifact and never make the committed coverage report stale.
 The existing GitHub Pages workflow/hosting are retained.
 
 ## Independent inventory and denominators

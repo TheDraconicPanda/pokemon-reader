@@ -47,10 +47,13 @@ test('the existing Safari audit remains mandatory without changing its mechanics
  r=await assess(i=>i.safari.areas.pop());assert.ok(has(r,'missing-safari-area'));assert.ok(has(r,'missing-safari-method'));
 });
 
-test('CI stale-report comparison ignores run metadata while retaining data and coverage fingerprints',async()=>{
+test('committed coverage comparison excludes run evidence and legacy transient failures only',async()=>{
  const {stableReport}=await api;
- const base={coverage:{expected:122,implemented:122},inputSha256:{data:'abc'},completionPassed:true,generatedAt:'old',automatedTests:{status:'passed',tests:237}};
- const rerun={...base,generatedAt:'new',automatedTests:{status:'passed',tests:238}};assert.equal(stableReport(base),stableReport(rerun));
+ const stableFailure={code:'missing-location',location:'Pallet Town',detail:'Missing'};
+ const base={coverage:{expected:122,implemented:122},inputSha256:{data:'abc'},mandatoryFailures:[stableFailure,{code:'automated-tests',detail:'Local browser unavailable'}],completionPassed:false,generatedAt:'old',automatedTests:{status:'failed',tests:330,pass:199,fail:131}};
+ const rerun={...base,generatedAt:'new',completionPassed:true,automatedTests:{status:'passed',tests:330,pass:330,fail:0},mandatoryFailures:[stableFailure,{code:'stale-committed-report',detail:'Transient CI check'}]};
+ assert.equal(stableReport(base),stableReport(rerun));
  assert.notEqual(stableReport(base),stableReport({...rerun,inputSha256:{data:'changed'}}));
  assert.notEqual(stableReport(base),stableReport({...rerun,coverage:{expected:122,implemented:121}}));
+ assert.notEqual(stableReport(base),stableReport({...rerun,mandatoryFailures:[{code:'duplicate-location',location:'Pallet Town',detail:'Duplicate'}]}));
 });

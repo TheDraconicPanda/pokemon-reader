@@ -1,4 +1,6 @@
 import { SOULSILVER_POKEDEX } from '../../js/data/games/soulsilver/pokedex-reference.js';
+import { PLATINUM_POKEDEX } from '../../js/data/games/platinum/pokedex-reference.js';
+import { gameProfile } from '../../js/saves/profiles.js';
 import { hgssSprite, typeBadges } from '../../js/species-presentation.js';
 import { EV_KEYS } from '../../js/planner-save.js';
 import { listProfiles, getActiveProfile, selectProfile, clearActiveProfile, subscribeAdventureChanges } from '../../js/adventures.js';
@@ -40,8 +42,8 @@ async function refreshContext(preferredId=null) {
   const preferred=await preferredPlanner(selected?.id || null);
   if(current!==revision)return;
   profile=selected;profiles=allProfiles;plans=allPlans;
-  const associated=plans.filter(p=>profile && p.adventureId===profile.id);
-  const unassociated=plans.filter(p=>p.adventureId===null);
+  const associated=plans.filter(p=>profile && p.gameId===profile.gameId && p.adventureId===profile.id);
+  const unassociated=plans.filter(p=>p.adventureId===null && (!profile || p.gameId===profile.gameId));
   const available=associated.concat(unassociated);
   plan=available.find(p=>p.id===preferredId) || (associated.length===1 ? associated[0] : associated.length>1 ? associated.find(p=>p.id===preferred) : unassociated.find(p=>p.id===preferred) || (unassociated.length===1 ? unassociated[0] : null)) || null;
   if(plan) {
@@ -90,7 +92,7 @@ function tracking(member,context='team') {
   for(const candidate of progress.candidates) {
     const groupName=candidate.recordKind==='party' ? 'Party' : 'PC';
     if(!groups.has(groupName)){const group=document.createElement('optgroup');group.label=groupName;groups.set(groupName,group);select.append(group);}
-    groups.get(groupName).append(new Option(`${candidate.nickname || speciesName(candidate.speciesId)} · ${speciesName(candidate.speciesId)} · ${candidate.location}`,candidate.token));
+    groups.get(groupName).append(new Option(`${candidate.nickname || speciesName(candidate.speciesId,plan.gameId)} · ${speciesName(candidate.speciesId,plan.gameId)} · ${candidate.location}`,candidate.token));
   }
   if(!progress.candidates.length) {
     select.replaceChildren(new Option('No eligible Pokémon found','manual'));select.disabled=true;
@@ -110,12 +112,12 @@ function tracking(member,context='team') {
   label.append(select);box.append(label);
   if(progress.actual) {
     const actual=progress.actual;
-    box.append(paragraph(`Current: ${actual.nickname || speciesName(actual.speciesId)} · ${speciesName(actual.speciesId)} · ${actual.location}${actual.level ? ' · Level '+actual.level : ''}`,'actual-pokemon'));
-    box.append(paragraph(`Evolution: ${progress.evolved ? 'Target reached' : 'Target: '+speciesName(member.speciesId)} · Nature: ${natureName(actual.natureId)} (${progress.nature ? 'matches goal' : 'does not match goal'})`));
-    box.append(paragraph('Current moves: '+actual.moves.filter(move=>move.id).map(move=>moveName(move.id)).join(' · ')));
+    box.append(paragraph(`Current: ${actual.nickname || speciesName(actual.speciesId,plan.gameId)} · ${speciesName(actual.speciesId,plan.gameId)} · ${actual.location}${actual.level ? ' · Level '+actual.level : ''}`,'actual-pokemon'));
+    box.append(paragraph(`Evolution: ${progress.evolved ? 'Target reached' : 'Target: '+speciesName(member.speciesId,plan.gameId)} · Nature: ${natureName(actual.natureId,plan.gameId)} (${progress.nature ? 'matches goal' : 'does not match goal'})`));
+    box.append(paragraph('Current moves: '+actual.moves.filter(move=>move.id).map(move=>moveName(move.id,plan.gameId)).join(' · ')));
   } else if(plan.links[member.id]?.identity) {
     box.append(paragraph(progress.status==='ambiguous' ? 'Multiple Pokémon share this identity. Choose the intended Pokémon for this snapshot.' : 'Not found in latest save. Association preserved.','link-status'));
-    if(progress.lastKnown)box.append(paragraph(`Last known: ${progress.lastKnown.nickname || speciesName(progress.lastKnown.speciesId)} · ${speciesName(progress.lastKnown.speciesId)} · ${progress.lastKnown.location} · ${natureName(progress.lastKnown.natureId)} · ${plan.links[member.id].lastSeenAt}`));
+    if(progress.lastKnown)box.append(paragraph(`Last known: ${progress.lastKnown.nickname || speciesName(progress.lastKnown.speciesId,plan.gameId)} · ${speciesName(progress.lastKnown.speciesId,plan.gameId)} · ${progress.lastKnown.location} · ${natureName(progress.lastKnown.natureId,plan.gameId)} · ${plan.links[member.id].lastSeenAt}`));
   } else {
     box.append(paragraph(progress.candidates.length ? 'Choose a saved Pokémon. PC candidates are never assigned automatically.' : 'No eligible Pokémon found. Manual progress is enabled.'));
   }
@@ -124,7 +126,8 @@ function tracking(member,context='team') {
 }
 function cardIdentity(member) {
   const actual=displayProgress(member).actual;
-  const species=SOULSILVER_POKEDEX.species[actual?.speciesId || member.speciesId];
+  const speciesId=actual?.speciesId || member.speciesId;
+  const species=(plan.gameId==='platinum'?PLATINUM_POKEDEX:SOULSILVER_POKEDEX).species[speciesId];
   const identity=document.createElement('div');identity.className='card-identity';
   const image=document.createElement('img');image.src=hgssSprite(species.id);image.alt=species.name;image.width=96;image.height=96;
   if(!actual)image.className='unowned-sprite';
@@ -150,7 +153,7 @@ function natureInfo(member) {
   const stats=['Attack','Defense','Speed','Special Attack','Special Defense'];
   for(const id of natureOptions(member)) {
     const up=Math.floor(id/5),down=id%5;
-    overlay.append(paragraph(natureName(id)+': '+(up===down?'Neutral — no stat changes':'+10% '+stats[up]+' · −10% '+stats[down])));
+    overlay.append(paragraph(natureName(id,plan.gameId)+': '+(up===down?'Neutral — no stat changes':'+10% '+stats[up]+' · −10% '+stats[down])));
   }
   button.addEventListener('click',()=>{const open=info.classList.toggle('pinned');button.setAttribute('aria-expanded',String(open));});
   info.append(button,overlay);wrap.append(heading,info);return wrap;
@@ -179,12 +182,12 @@ function renderTeam() {
     button.append(cardIdentity(member));button.addEventListener('click',()=>openMember(member));card.append(button);
     const body=document.createElement('div');body.className='member-details';body.dataset.member=member.id;body.hidden=member.id!==detailMember;
     const mainTitle=document.createElement('h3');mainTitle.textContent='Main team';body.append(mainTitle,paragraph('Started as '+member.origin,'species'),paragraph(member.role,'role'),tracking(member));
-    const ability=progress.actual ? SOULSILVER_POKEDEX.abilities[progress.actual.abilityId]?.name : null;
-    body.append(checked(member.id,'Planned ability: '+member.ability,'abilities',progress.linked ? Boolean(ability && member.ability.toLowerCase().split(' / ').includes(ability.toLowerCase())) : null,'ability-'));
+    const ability=progress.actual && plan.gameId==='soulsilver' ? SOULSILVER_POKEDEX.abilities[progress.actual.abilityId]?.name : null;
+    body.append(checked(member.id,'Planned ability: '+member.ability,'abilities',progress.linked && plan.gameId==='soulsilver' ? Boolean(ability && member.ability.toLowerCase().split(' / ').includes(ability.toLowerCase())) : null,'ability-'));
     body.append(natureInfo(member));
     natureOptions(member).forEach((id,i)=>{
       const preferred=member.natureIds.includes(id);
-      const row=checked(member.id+':'+id,preferred ? `${i+1}. ${natureName(id)}` : natureName(id),'natures',progress.linked ? Boolean(progress.actual?.natureId===id) : null,'nature-');
+      const row=checked(member.id+':'+id,preferred ? `${i+1}. ${natureName(id,plan.gameId)}` : natureName(id,plan.gameId),'natures',progress.linked ? Boolean(progress.actual?.natureId===id) : null,'nature-');
       if(!preferred) {const comment=document.createElement('em');comment.textContent='— Current nature; not on the preferred list';row.append(comment);row.classList.add('current-nature');}
       body.append(row);
     });
@@ -209,7 +212,7 @@ function renderTeam() {
     body.append(hmTitle,hmList,evTitle,evList);
     if(member.id===detailMember) {
       $('#member-title').textContent=member.name;
-      const identity=cardIdentity(member);identity.querySelector('.card-species').remove();identity.querySelector('.card-name').textContent=progress.actual?.nickname || speciesName(progress.actual?.speciesId || member.speciesId);
+      const identity=cardIdentity(member);identity.querySelector('.card-species').remove();identity.querySelector('.card-name').textContent=progress.actual?.nickname || speciesName(progress.actual?.speciesId || member.speciesId,plan.gameId);
       content.append(identity,body);
     } else card.append(body);
     grid.append(card);
@@ -275,10 +278,10 @@ function updateSummary() {
 }
 function renderControls() {
   const adventure=$('#planner-adventure');adventure.replaceChildren(new Option('Reference / no adventure',''));
-  profiles.forEach(p=>adventure.add(new Option(`${p.snapshot.trainer.name} · SoulSilver · ${p.snapshot.trainer.trainerId} · ${p.id.slice(0,8)}`,p.id)));
+  profiles.forEach(p=>adventure.add(new Option(`${p.snapshot.trainer.name} · ${gameProfile(p.gameId)?.shortName || p.gameId} · ${p.snapshot.trainer.trainerId} · ${p.id.slice(0,8)}`,p.id)));
   adventure.value=profile?.id || '';adventure.disabled=!persistent;
   const select=$('#planner-select');select.replaceChildren(new Option('Choose a planner',''));
-  plans.filter(p=>p.adventureId===null || p.adventureId===profile?.id).forEach(p=>select.add(new Option(p.name+(p.adventureId?'':' · reference plan'),p.id)));
+  plans.filter(p=>profile ? p.gameId===profile.gameId && (p.adventureId===null || p.adventureId===profile.id) : p.adventureId===null).forEach(p=>select.add(new Option(p.name+(p.adventureId?'':' · reference plan'),p.id)));
   select.value=plan?.id || '';
   $('#associate-plan').hidden=!plan || !profile || plan.adventureId!==null;
   $('#associate-plan').textContent='Use this plan for '+(profile?.snapshot.trainer.name || 'this adventure');
@@ -362,11 +365,11 @@ $('#plan-form').addEventListener('submit',event=>{
   if($('#plan-dialog').dataset.mode==='rename' && $('#plan-dialog').dataset.planner!==plan?.id){message('Planner selection changed. Close this dialog and select the planner you want to rename.');return;}
   const mode=$('#plan-dialog').dataset.mode;$('#plan-dialog').close();
   if(mode==='rename')mutate(next=>{next.name=name;});
-  else run(async()=>{const created=newPlanner(name,profile?.id || null,plan?.goals || defaultGoals());await commit(reconcilePlanner(created,profile));});
+  else run(async()=>{const gameId=profile?.gameId || plan?.gameId || 'soulsilver';const created=newPlanner(name,profile?.id || null,plan?.goals || defaultGoals(gameId),undefined,gameId);await commit(reconcilePlanner(created,profile));});
 });
 $('#export-btn').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify({app:'Pokemon Reader Team Planner',version:2,exportedAt:new Date().toISOString(),planner:plan},null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='soulsilver-team-planner-backup.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('Backup exported');
+  const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=(plan.gameId==='platinum'?'platinum':'soulsilver')+'-team-planner-backup.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('Backup exported');
 });
 $('#import-file').addEventListener('change',event=>{
   const file=event.target.files?.[0];event.target.value='';if(!file)return;
@@ -387,7 +390,7 @@ run(async()=>{
   catch(error){
     persistent=false;profile=null;profiles=[];
     let state=defaultProgress();try{const raw=localStorage.getItem('pokemon-reader-soulsilver-team-planner-v1');if(raw)state=normalizeProgress(JSON.parse(raw));}catch{}
-    plan=newPlanner('SoulSilver / Mando (session only)',null,defaultGoals(),state);plans=[plan];render();message(`Planner storage unavailable: ${error.message} Original data is preserved; export session changes as a backup.`);
+    plan=newPlanner('SoulSilver / Mando (session only)',null,defaultGoals('soulsilver'),state,'soulsilver');plans=[plan];render();message(`Planner storage unavailable: ${error.message} Original data is preserved; export session changes as a backup.`);
   }
   const tab=document.querySelector(`.tab[data-tab="${['team','bench'].includes(location.hash.slice(1))?location.hash.slice(1):'team'}"]`);tab.click();
 });
