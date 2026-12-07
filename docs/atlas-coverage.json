@@ -2002,8 +2002,8 @@
           "walking"
         ],
         "areas": [
-          "1F · back",
-          "1F · entrance",
+          "1F \u00b7 back",
+          "1F \u00b7 entrance",
           "2F",
           "B1F"
         ],
@@ -2265,7 +2265,7 @@
       ]
     },
     {
-      "name": "Pokéathlon Dome",
+      "name": "Pok\u00e9athlon Dome",
       "region": "Johto",
       "implementationStatus": "implemented",
       "present": true,
@@ -2421,7 +2421,7 @@
       ]
     },
     {
-      "name": "Pokémon Day Care",
+      "name": "Pok\u00e9mon Day Care",
       "region": "Johto",
       "implementationStatus": "implemented",
       "present": true,
@@ -2616,9 +2616,9 @@
           "walking"
         ],
         "areas": [
-          "Cave · 1F",
-          "Cave · 2F",
-          "Cave · 3F",
+          "Cave \u00b7 1F",
+          "Cave \u00b7 2F",
+          "Cave \u00b7 3F",
           "Expert Belt chamber",
           "Lower mountainside",
           "Moltres chamber",
@@ -2845,7 +2845,7 @@
       ]
     },
     {
-      "name": "Pokémon League Reception Gate",
+      "name": "Pok\u00e9mon League Reception Gate",
       "region": "Kanto",
       "implementationStatus": "implemented",
       "present": true,
@@ -3808,7 +3808,7 @@
           "walking"
         ],
         "areas": [
-          "Diglett’s Cave entrance",
+          "Diglett\u2019s Cave entrance",
           "Whole location"
         ],
         "tableChecks": 15,
@@ -4458,7 +4458,7 @@
           "surfing"
         ],
         "areas": [
-          "Oak’s laboratory",
+          "Oak\u2019s laboratory",
           "Whole location"
         ],
         "tableChecks": 18,
@@ -4887,7 +4887,7 @@
       ]
     },
     {
-      "name": "Diglett’s Cave",
+      "name": "Diglett\u2019s Cave",
       "region": "Kanto",
       "implementationStatus": "implemented",
       "present": true,
@@ -5697,7 +5697,7 @@
           }
         ],
         "conditions": [
-          "Receive Elm’s Master Ball after eight Johto Badges and complete the Kimono Girls/Lugia story event before departing east for the League."
+          "Receive Elm\u2019s Master Ball after eight Johto Badges and complete the Kimono Girls/Lugia story event before departing east for the League."
         ],
         "notes": [],
         "dynamicSafariEntrance": false
@@ -5735,7 +5735,7 @@
         "status": "valid",
         "hms": [],
         "conditions": [
-          "Zephyr Badge and receiving Professor Elm’s Egg open the southern journey."
+          "Zephyr Badge and receiving Professor Elm\u2019s Egg open the southern journey."
         ],
         "notes": [],
         "dynamicSafariEntrance": false
@@ -5843,7 +5843,7 @@
         "hms": [],
         "conditions": [],
         "notes": [
-          "The lobby is accessible early. Upper Rocket-story floors need the Director rescue and Card Key; SoulSilver’s completion reward is Silver Wing."
+          "The lobby is accessible early. Upper Rocket-story floors need the Director rescue and Card Key; SoulSilver\u2019s completion reward is Silver Wing."
         ],
         "dynamicSafariEntrance": false
       },
@@ -6032,7 +6032,7 @@
         "status": "valid",
         "hms": [],
         "conditions": [
-          "Investigate the Lake of Rage incident; Lance reveals the shop’s hidden entrance."
+          "Investigate the Lake of Rage incident; Lance reveals the shop\u2019s hidden entrance."
         ],
         "notes": [],
         "dynamicSafariEntrance": false
@@ -6243,13 +6243,13 @@
         ],
         "conditions": [],
         "notes": [
-          "Cut and the Hive Badge open the forest’s main through-path."
+          "Cut and the Hive Badge open the forest\u2019s main through-path."
         ],
         "dynamicSafariEntrance": false
       },
       {
         "from": "Route 34",
-        "to": "Pokémon Day Care",
+        "to": "Pok\u00e9mon Day Care",
         "status": "valid",
         "hms": [],
         "conditions": [],
@@ -6276,7 +6276,7 @@
       },
       {
         "from": "Route 35",
-        "to": "Pokéathlon Dome",
+        "to": "Pok\u00e9athlon Dome",
         "status": "valid",
         "hms": [],
         "conditions": [
@@ -6325,7 +6325,7 @@
         "status": "valid",
         "hms": [],
         "conditions": [
-          "Obtain the SquirtBottle after Whitney’s Plain Badge and resolve the Sudowoodo blockage on the earlier through-route."
+          "Obtain the SquirtBottle after Whitney\u2019s Plain Badge and resolve the Sudowoodo blockage on the earlier through-route."
         ],
         "notes": [],
         "dynamicSafariEntrance": false
@@ -6578,7 +6578,7 @@
         "hms": [],
         "conditions": [],
         "notes": [
-          "The grass path avoids Team Rocket’s $1,000 gate toll during the incident. Surf opens a side approach and Cut is used in the outer maze; neither is a universal requirement for visiting the lakeshore."
+          "The grass path avoids Team Rocket\u2019s $1,000 gate toll during the incident. Surf opens a side approach and Cut is used in the outer maze; neither is a universal requirement for visiting the lakeshore."
         ],
         "dynamicSafariEntrance": false
       },
@@ -6696,7 +6696,7 @@
         "hms": [],
         "conditions": [],
         "notes": [
-          "Cliff Cave changes elevation and reaches Route 47’s lower shoreline. The tall-grass side area separately needs Surf and Waterfall."
+          "Cliff Cave changes elevation and reaches Route 47\u2019s lower shoreline. The tall-grass side area separately needs Surf and Waterfall."
         ],
         "dynamicSafariEntrance": false
       },
@@ -6716,7 +6716,7 @@
         ],
         "conditions": [],
         "notes": [
-          "For Groudon, obtain SoulSilver’s Red Orb after defeating Red and receiving Oak’s Kanto starter. Rayquaza separately requires the Jade Orb."
+          "For Groudon, obtain SoulSilver\u2019s Red Orb after defeating Red and receiving Oak\u2019s Kanto starter. Rayquaza separately requires the Jade Orb."
         ],
         "dynamicSafariEntrance": false
       },
@@ -6792,7 +6792,7 @@
         ],
         "conditions": [],
         "notes": [
-          "For Groudon, obtain SoulSilver’s Red Orb after defeating Red and receiving Oak’s Kanto starter. Rayquaza separately requires the Jade Orb."
+          "For Groudon, obtain SoulSilver\u2019s Red Orb after defeating Red and receiving Oak\u2019s Kanto starter. Rayquaza separately requires the Jade Orb."
         ],
         "dynamicSafariEntrance": false
       },
@@ -6877,7 +6877,7 @@
         ],
         "conditions": [],
         "notes": [
-          "The western chamber approaches use Union Cave’s lower passage; one southwestern puzzle chamber also needs Strength."
+          "The western chamber approaches use Union Cave\u2019s lower passage; one southwestern puzzle chamber also needs Strength."
         ],
         "dynamicSafariEntrance": false
       },
@@ -6915,7 +6915,7 @@
         ],
         "conditions": [],
         "notes": [
-          "The western chamber approaches use Union Cave’s lower passage; one southwestern puzzle chamber also needs Strength."
+          "The western chamber approaches use Union Cave\u2019s lower passage; one southwestern puzzle chamber also needs Strength."
         ],
         "dynamicSafariEntrance": false
       },
@@ -6956,7 +6956,7 @@
         ],
         "conditions": [],
         "notes": [
-          "Cut and the Hive Badge open the forest’s main through-path."
+          "Cut and the Hive Badge open the forest\u2019s main through-path."
         ],
         "dynamicSafariEntrance": false
       },
@@ -6982,7 +6982,7 @@
       },
       {
         "from": "National Park",
-        "to": "Pokéathlon Dome",
+        "to": "Pok\u00e9athlon Dome",
         "status": "valid",
         "hms": [],
         "conditions": [
@@ -7109,7 +7109,7 @@
         "dynamicSafariEntrance": true
       },
       {
-        "from": "Pokéathlon Dome",
+        "from": "Pok\u00e9athlon Dome",
         "to": "Route 35",
         "status": "valid",
         "hms": [],
@@ -7118,7 +7118,7 @@
         "dynamicSafariEntrance": false
       },
       {
-        "from": "Pokéathlon Dome",
+        "from": "Pok\u00e9athlon Dome",
         "to": "National Park",
         "status": "valid",
         "hms": [],
@@ -7165,7 +7165,7 @@
         "dynamicSafariEntrance": false
       },
       {
-        "from": "Pokémon Day Care",
+        "from": "Pok\u00e9mon Day Care",
         "to": "Route 34",
         "status": "valid",
         "hms": [],
@@ -7197,7 +7197,7 @@
       },
       {
         "from": "Victory Road",
-        "to": "Pokémon League Reception Gate",
+        "to": "Pok\u00e9mon League Reception Gate",
         "status": "valid",
         "hms": [],
         "conditions": [],
@@ -7267,7 +7267,7 @@
       },
       {
         "from": "Route 26",
-        "to": "Pokémon League Reception Gate",
+        "to": "Pok\u00e9mon League Reception Gate",
         "status": "valid",
         "hms": [],
         "conditions": [],
@@ -7332,7 +7332,7 @@
       },
       {
         "from": "Route 28",
-        "to": "Pokémon League Reception Gate",
+        "to": "Pok\u00e9mon League Reception Gate",
         "status": "valid",
         "hms": [],
         "conditions": [],
@@ -7359,7 +7359,7 @@
         ],
         "conditions": [],
         "notes": [
-          "This enters the exterior. Rock Climb is needed for the summit/Red route; Surf and Waterfall open separate water branches. The gate to Route 28 already requires Oak’s authorization."
+          "This enters the exterior. Rock Climb is needed for the summit/Red route; Surf and Waterfall open separate water branches. The gate to Route 28 already requires Oak\u2019s authorization."
         ],
         "dynamicSafariEntrance": false
       },
@@ -7384,7 +7384,7 @@
         "dynamicSafariEntrance": false
       },
       {
-        "from": "Pokémon League Reception Gate",
+        "from": "Pok\u00e9mon League Reception Gate",
         "to": "Route 26",
         "status": "valid",
         "hms": [],
@@ -7393,18 +7393,18 @@
         "dynamicSafariEntrance": false
       },
       {
-        "from": "Pokémon League Reception Gate",
+        "from": "Pok\u00e9mon League Reception Gate",
         "to": "Route 28",
         "status": "valid",
         "hms": [],
         "conditions": [
-          "All 16 Badges and Professor Oak’s Mt. Silver authorization open the westward passage."
+          "All 16 Badges and Professor Oak\u2019s Mt. Silver authorization open the westward passage."
         ],
         "notes": [],
         "dynamicSafariEntrance": false
       },
       {
-        "from": "Pokémon League Reception Gate",
+        "from": "Pok\u00e9mon League Reception Gate",
         "to": "Victory Road",
         "status": "valid",
         "hms": [
@@ -7422,7 +7422,7 @@
         "dynamicSafariEntrance": false
       },
       {
-        "from": "Pokémon League Reception Gate",
+        "from": "Pok\u00e9mon League Reception Gate",
         "to": "Route 22",
         "status": "valid",
         "hms": [],
@@ -7447,7 +7447,7 @@
         "status": "valid",
         "hms": [],
         "conditions": [
-          "SoulSilver’s Rainbow Wing, obtained in Pewter City, is required to ascend the tower; no HeartGold Clear Bell is required."
+          "SoulSilver\u2019s Rainbow Wing, obtained in Pewter City, is required to ascend the tower; no HeartGold Clear Bell is required."
         ],
         "notes": [],
         "dynamicSafariEntrance": false
@@ -7534,7 +7534,7 @@
         "status": "valid",
         "hms": [],
         "conditions": [
-          "Train travel requires restored Power Plant electricity and Copycat’s Pass; entering the station does not."
+          "Train travel requires restored Power Plant electricity and Copycat\u2019s Pass; entering the station does not."
         ],
         "notes": [],
         "dynamicSafariEntrance": false
@@ -7595,7 +7595,7 @@
       },
       {
         "from": "Route 2",
-        "to": "Diglett’s Cave",
+        "to": "Diglett\u2019s Cave",
         "status": "valid",
         "hms": [],
         "conditions": [],
@@ -7815,7 +7815,7 @@
       },
       {
         "from": "Route 11",
-        "to": "Diglett’s Cave",
+        "to": "Diglett\u2019s Cave",
         "status": "valid",
         "hms": [
           {
@@ -7824,7 +7824,7 @@
           }
         ],
         "conditions": [
-          "Restore power, receive the EXPN Card in Lavender, then play the Poké Flute channel beside Snorlax on Route 11."
+          "Restore power, receive the EXPN Card in Lavender, then play the Pok\u00e9 Flute channel beside Snorlax on Route 11."
         ],
         "notes": [],
         "dynamicSafariEntrance": false
@@ -7987,7 +7987,7 @@
           }
         ],
         "conditions": [
-          "The southern construction barrier opens after approaching from Route 20 and earning Blaine’s Volcano Badge."
+          "The southern construction barrier opens after approaching from Route 20 and earning Blaine\u2019s Volcano Badge."
         ],
         "notes": [],
         "dynamicSafariEntrance": false
@@ -8050,7 +8050,7 @@
         ],
         "conditions": [],
         "notes": [
-          "Blaine’s Gym is reached upstairs; Articuno is on B4F."
+          "Blaine\u2019s Gym is reached upstairs; Articuno is on B4F."
         ],
         "dynamicSafariEntrance": false
       },
@@ -8093,7 +8093,7 @@
       },
       {
         "from": "Route 22",
-        "to": "Pokémon League Reception Gate",
+        "to": "Pok\u00e9mon League Reception Gate",
         "status": "valid",
         "hms": [],
         "conditions": [
@@ -8403,7 +8403,7 @@
           }
         ],
         "conditions": [
-          "The southern construction barrier opens after approaching from Route 20 and earning Blaine’s Volcano Badge."
+          "The southern construction barrier opens after approaching from Route 20 and earning Blaine\u2019s Volcano Badge."
         ],
         "notes": [],
         "dynamicSafariEntrance": false
@@ -8488,7 +8488,7 @@
         "hms": [],
         "conditions": [],
         "notes": [
-          "Train travel requires restored Power Plant electricity and Copycat’s Pass; entering the station does not."
+          "Train travel requires restored Power Plant electricity and Copycat\u2019s Pass; entering the station does not."
         ],
         "dynamicSafariEntrance": false
       },
@@ -8511,7 +8511,7 @@
         "dynamicSafariEntrance": false
       },
       {
-        "from": "Diglett’s Cave",
+        "from": "Diglett\u2019s Cave",
         "to": "Route 11",
         "status": "valid",
         "hms": [
@@ -8521,13 +8521,13 @@
           }
         ],
         "conditions": [
-          "Restore power, receive the EXPN Card in Lavender, then play the Poké Flute channel beside Snorlax on Route 11."
+          "Restore power, receive the EXPN Card in Lavender, then play the Pok\u00e9 Flute channel beside Snorlax on Route 11."
         ],
         "notes": [],
         "dynamicSafariEntrance": false
       },
       {
-        "from": "Diglett’s Cave",
+        "from": "Diglett\u2019s Cave",
         "to": "Route 2",
         "status": "valid",
         "hms": [],
@@ -8589,7 +8589,7 @@
         ],
         "conditions": [],
         "notes": [
-          "Blaine’s Gym is reached upstairs; Articuno is on B4F."
+          "Blaine\u2019s Gym is reached upstairs; Articuno is on B4F."
         ],
         "dynamicSafariEntrance": false
       },
@@ -8687,7 +8687,7 @@
         "status": "valid",
         "hms": [],
         "conditions": [
-          "Train travel requires restored Power Plant electricity and Copycat’s Pass; entering the station does not."
+          "Train travel requires restored Power Plant electricity and Copycat\u2019s Pass; entering the station does not."
         ],
         "notes": [],
         "dynamicSafariEntrance": false
@@ -8699,7 +8699,7 @@
         "hms": [],
         "conditions": [],
         "notes": [
-          "Train travel requires restored Power Plant electricity and Copycat’s Pass; entering the station does not."
+          "Train travel requires restored Power Plant electricity and Copycat\u2019s Pass; entering the station does not."
         ],
         "dynamicSafariEntrance": false
       },
@@ -9617,7 +9617,7 @@
       {
         "location": "Whirl Islands",
         "id": "B",
-        "label": "NE · north ladder",
+        "label": "NE \u00b7 north ladder",
         "oneWay": false,
         "ends": [
           {
@@ -9636,7 +9636,7 @@
       {
         "location": "Whirl Islands",
         "id": "C",
-        "label": "NE · south ladder",
+        "label": "NE \u00b7 south ladder",
         "oneWay": false,
         "ends": [
           {
@@ -9655,7 +9655,7 @@
       {
         "location": "Whirl Islands",
         "id": "D",
-        "label": "SW · west ladder",
+        "label": "SW \u00b7 west ladder",
         "oneWay": false,
         "ends": [
           {
@@ -9674,7 +9674,7 @@
       {
         "location": "Whirl Islands",
         "id": "E",
-        "label": "SW · east ladder",
+        "label": "SW \u00b7 east ladder",
         "oneWay": false,
         "ends": [
           {
@@ -10263,7 +10263,7 @@
       {
         "location": "Mt. Silver",
         "id": "D",
-        "label": "Lower mountainside · south",
+        "label": "Lower mountainside \u00b7 south",
         "oneWay": false,
         "ends": [
           {
@@ -10282,7 +10282,7 @@
       {
         "location": "Mt. Silver",
         "id": "E",
-        "label": "Lower mountainside · middle",
+        "label": "Lower mountainside \u00b7 middle",
         "oneWay": false,
         "ends": [
           {
@@ -10301,7 +10301,7 @@
       {
         "location": "Mt. Silver",
         "id": "F",
-        "label": "Lower mountainside · north",
+        "label": "Lower mountainside \u00b7 north",
         "oneWay": false,
         "ends": [
           {
@@ -10339,7 +10339,7 @@
       {
         "location": "Mt. Silver",
         "id": "H",
-        "label": "Upper mountainside · north",
+        "label": "Upper mountainside \u00b7 north",
         "oneWay": false,
         "ends": [
           {
@@ -10358,7 +10358,7 @@
       {
         "location": "Mt. Silver",
         "id": "I",
-        "label": "Upper mountainside · northeast",
+        "label": "Upper mountainside \u00b7 northeast",
         "oneWay": false,
         "ends": [
           {
@@ -10377,7 +10377,7 @@
       {
         "location": "Mt. Silver",
         "id": "J",
-        "label": "Upper mountainside · east",
+        "label": "Upper mountainside \u00b7 east",
         "oneWay": false,
         "ends": [
           {
@@ -10396,7 +10396,7 @@
       {
         "location": "Mt. Silver",
         "id": "K",
-        "label": "Upper mountainside · southeast",
+        "label": "Upper mountainside \u00b7 southeast",
         "oneWay": false,
         "ends": [
           {
@@ -10415,7 +10415,7 @@
       {
         "location": "Mt. Silver",
         "id": "L",
-        "label": "Upper mountainside · south",
+        "label": "Upper mountainside \u00b7 south",
         "oneWay": false,
         "ends": [
           {
@@ -10434,7 +10434,7 @@
       {
         "location": "Mt. Silver",
         "id": "M",
-        "label": "Upper mountainside · southwest",
+        "label": "Upper mountainside \u00b7 southwest",
         "oneWay": false,
         "ends": [
           {
@@ -11577,7 +11577,7 @@
       "mapId": "MAP_DIGLETT_CAVE",
       "section": "MAPSEC_DIGLETTS_CAVE",
       "region": "Kanto",
-      "location": "Diglett’s Cave",
+      "location": "Diglett\u2019s Cave",
       "status": "grouped",
       "reason": null,
       "implementationStatus": "grouped-reference",
@@ -13317,7 +13317,7 @@
       "mapId": "MAP_POKEATHLON_DOME",
       "section": "MAPSEC_POKEATHLON_DOME",
       "region": "Johto",
-      "location": "Pokéathlon Dome",
+      "location": "Pok\u00e9athlon Dome",
       "status": "grouped",
       "reason": null,
       "implementationStatus": "grouped-reference",
@@ -13327,7 +13327,7 @@
       "mapId": "MAP_POKEATHLON_DOME_INTERIOR_1F",
       "section": "MAPSEC_POKEATHLON_DOME",
       "region": "Johto",
-      "location": "Pokéathlon Dome",
+      "location": "Pok\u00e9athlon Dome",
       "status": "grouped",
       "reason": null,
       "implementationStatus": "grouped-reference",
@@ -13337,7 +13337,7 @@
       "mapId": "MAP_POKEATHLON_DOME_INTERIOR_2F",
       "section": "MAPSEC_POKEATHLON_DOME",
       "region": "Johto",
-      "location": "Pokéathlon Dome",
+      "location": "Pok\u00e9athlon Dome",
       "status": "grouped",
       "reason": null,
       "implementationStatus": "grouped-reference",
@@ -13347,7 +13347,7 @@
       "mapId": "MAP_POKEATHLON_DOME_INTERIOR_2F_ENTRANCE",
       "section": "MAPSEC_POKEATHLON_DOME",
       "region": "Johto",
-      "location": "Pokéathlon Dome",
+      "location": "Pok\u00e9athlon Dome",
       "status": "grouped",
       "reason": null,
       "implementationStatus": "grouped-reference",
@@ -13357,7 +13357,7 @@
       "mapId": "MAP_POKEATHLON_DOME_INTERIOR_B1F_SOLIDARITY_ROOM",
       "section": "MAPSEC_POKEATHLON_DOME",
       "region": "Johto",
-      "location": "Pokéathlon Dome",
+      "location": "Pok\u00e9athlon Dome",
       "status": "grouped",
       "reason": null,
       "implementationStatus": "grouped-reference",
@@ -13367,7 +13367,7 @@
       "mapId": "MAP_POKEATHLON_DOME_INTERIOR_B1F_TRUST_ROOM",
       "section": "MAPSEC_POKEATHLON_DOME",
       "region": "Johto",
-      "location": "Pokéathlon Dome",
+      "location": "Pok\u00e9athlon Dome",
       "status": "grouped",
       "reason": null,
       "implementationStatus": "grouped-reference",
@@ -13377,7 +13377,7 @@
       "mapId": "MAP_POKEATHLON_DOME_INTERIOR_B1F_POTENTIAL_ROOM",
       "section": "MAPSEC_POKEATHLON_DOME",
       "region": "Johto",
-      "location": "Pokéathlon Dome",
+      "location": "Pok\u00e9athlon Dome",
       "status": "grouped",
       "reason": null,
       "implementationStatus": "grouped-reference",
@@ -13387,7 +13387,7 @@
       "mapId": "MAP_POKEATHLON_DOME_INTERIOR_B1F_FRIENDSHIP_ROOM",
       "section": "MAPSEC_POKEATHLON_DOME",
       "region": "Johto",
-      "location": "Pokéathlon Dome",
+      "location": "Pok\u00e9athlon Dome",
       "status": "grouped",
       "reason": null,
       "implementationStatus": "grouped-reference",
@@ -13507,7 +13507,7 @@
       "mapId": "MAP_ROUTE_22_POKEMON_LEAGUE_RECEPTION_GATE",
       "section": "MAPSEC_ROUTE_26",
       "region": "Kanto",
-      "location": "Pokémon League Reception Gate",
+      "location": "Pok\u00e9mon League Reception Gate",
       "status": "grouped",
       "reason": null,
       "implementationStatus": "grouped-reference",
@@ -13827,7 +13827,7 @@
       "mapId": "MAP_ROUTE_34_DAYCARE",
       "section": "MAPSEC_ROUTE_34",
       "region": "Johto",
-      "location": "Pokémon Day Care",
+      "location": "Pok\u00e9mon Day Care",
       "status": "grouped",
       "reason": null,
       "implementationStatus": "grouped-reference",
@@ -16295,7 +16295,7 @@
       "region": "Johto",
       "section": "MAPSEC_POKEATHLON_DOME",
       "locations": [
-        "Pokéathlon Dome"
+        "Pok\u00e9athlon Dome"
       ],
       "excluded": false,
       "reason": null,
@@ -16375,7 +16375,7 @@
       "region": "Johto",
       "section": "MAPSEC_ROUTE_34",
       "locations": [
-        "Pokémon Day Care",
+        "Pok\u00e9mon Day Care",
         "Route 34"
       ],
       "excluded": false,
@@ -16677,7 +16677,7 @@
       "region": "Kanto",
       "section": "MAPSEC_DIGLETTS_CAVE",
       "locations": [
-        "Diglett’s Cave"
+        "Diglett\u2019s Cave"
       ],
       "excluded": false,
       "reason": null,
@@ -16983,7 +16983,7 @@
       "region": "Kanto",
       "section": "MAPSEC_ROUTE_26",
       "locations": [
-        "Pokémon League Reception Gate",
+        "Pok\u00e9mon League Reception Gate",
         "Route 26"
       ],
       "excluded": false,
@@ -17188,20 +17188,20 @@
       {
         "id": "safari-secondary-scope",
         "scope": "Safari Zone",
-        "detail": "The separate Safari audit checks primary rules and independent Serebii/Bulbapedia examples. Bulbapedia returned maintenance; indexed passages were used. Serebii’s fifth age multiplier disagrees with primary data. See docs/safari-mechanics.md; this report does not reopen Safari or claim a complete fresh secondary-page download."
+        "detail": "The separate Safari audit checks primary rules and independent Serebii/Bulbapedia examples. Bulbapedia returned maintenance; indexed passages were used. Serebii\u2019s fifth age multiplier disagrees with primary data. See docs/safari-mechanics.md; this report does not reopen Safari or claim a complete fresh secondary-page download."
       }
     ],
     "discrepancies": [
       {
         "id": "diglett-south-exit",
-        "location": "Diglett’s Cave",
+        "location": "Diglett\u2019s Cave",
         "source": "https://www.serebii.net/pokearth/kanto/4th/diglett%27scave.shtml",
         "detail": "The exit table says Vermilion City while the HGSS narrative describes Route 11. The primary exit warp and Bulbapedia support Route 11; the Atlas connects to Route 11.",
         "resolution": "Use pinned released-HGSS warp data, not the legacy-generation exit label."
       },
       {
         "id": "diglett-level-ranges",
-        "location": "Diglett’s Cave",
+        "location": "Diglett\u2019s Cave",
         "detail": "Serebii presents min/max ranges. Primary slots and Bulbapedia list discrete levels; the Atlas retains the actual discrete levels.",
         "resolution": "Discrete levels are retained; intervening levels are not invented."
       }
@@ -17769,7 +17769,7 @@
       },
       {
         "code": "reference-not-fully-verified",
-        "location": "Diglett’s Cave",
+        "location": "Diglett\u2019s Cave",
         "site": "serebii",
         "status": "retrieved-partial",
         "url": "https://www.serebii.net/pokearth/kanto/4th/diglett%27scave.shtml",
@@ -17777,7 +17777,7 @@
       },
       {
         "code": "reference-not-fully-verified",
-        "location": "Diglett’s Cave",
+        "location": "Diglett\u2019s Cave",
         "site": "bulbapedia",
         "status": "retrieved-partial",
         "url": "https://bulbapedia.bulbagarden.net/wiki/Diglett%27s_Cave",
@@ -18067,7 +18067,7 @@
       "reason": "Event-only location outside Johto and Kanto; not part of this two-region inventory."
     },
     {
-      "name": "Pokéwalker courses",
+      "name": "Pok\u00e9walker courses",
       "reason": "Accessory encounter systems, not Johto/Kanto Atlas geography."
     }
   ],
@@ -18114,7 +18114,7 @@
     "scope": "All native named Sinnoh geographic/facility groups, Lost Tower as a distinct dungeon, and Underground reference access; unused/network/system headers explicitly excluded. Unreleased event areas remain labelled reference-only."
   },
   "applicationVersion": "0.27.9",
-  "generatedAt": "2026-12-06T23:40:41.739Z",
+  "generatedAt": "2026-12-07T16:17:29.934Z",
   "generator": "scripts/audit-atlas.mjs",
   "referenceInventorySha256": "7435df68355e128b271defcb787b6e86c8e7256c55fda7aeeb5a246e4c47a90f",
   "inputSha256": {
@@ -18191,9 +18191,9 @@
     "js/data/safari-reference.js": "85ba040d70507f86d67aad688bc55026d550ac37b8d5128fee91273f5cf0b221",
     "js/great-marsh-engine.js": "8d889df893573eaadf532429206a95100941407e85600e542a7504f9cdda38bf",
     "js/great-marsh.js": "d766fa5f0e6c7f694d1a741a6f0fcfc27f0e4c00a55967234737216c354c8368",
-    "js/planner-defaults.js": "ee26d90e91730285312c319f885870eac92e114fccac73db89d30b9cf21457b8",
-    "js/planner-model.js": "9fc035e5be9eec608d5cc88fd2413f412adaeb15599f485d7e1efc4f01030948",
-    "js/planner-save.js": "81cc4946e7c0b2b8ac0d2010c38cdecd8cf0db22b747e99a9d35f2a6a7aeed2d",
+    "js/planner-defaults.js": "ca257d0df944bdf51b1784ae5af22524832d7414a4b2c206cd5d9088a43bbddc",
+    "js/planner-model.js": "439b1fc4bdcbd1e716a4d80bf9a0f4e670cdbc1482dacde6664e00526187b8b2",
+    "js/planner-save.js": "446e1bf12ca382c9d3b4996902931f7253d8fc1b14ddabbd2c7c3692fe3b1cd3",
     "js/planner-store.js": "b09b02122aa345b27adde66e25bf2eac9af4ad69dac1b1b8c55ab9a2b6bd6f31",
     "js/pokedex.js": "b3b3643b8aac891df239fe89289e0c93b0eeb58bd2e67b59e8d477ff5d1d424f",
     "js/pokemon-level.js": "4839323b047d7101429d2a902d8ffe93f372d60f0c380e637e3630ca6a1ef508",
@@ -18281,7 +18281,7 @@
     "scripts/soulsilver-interior-rooms.json": "34c7f1ff040eec6425d18eb2826f8c8994ccbcd69ffc5904bcd209868f4f6856",
     "scripts/soulsilver-kanto-inventory.json": "2d65d8448d54e386d2dd64aa96a9bcdf7e1dad5a9915ce791448eb66d820d0b0",
     "scripts/soulsilver_encounters.py": "10c7129a0a6684469e24393b0492b73de40cb7399277316a6fa14bf704e918b5",
-    "team-planner/index.html": "67cc287102e7cbf9d17753435abb0e4ebde0213fa08578ac4af2c4b93c253233",
+    "team-planner/index.html": "17da1dc2c004c30fd788d8daa9081073da24d4a3e604029b8c513df895b2e221",
     "tests/adventures.test.cjs": "0b78531fd02357081cd53e40ae9a816846d82bb8ee881c83295b37639f64e754",
     "tests/atlas-caught.test.cjs": "749dd71e2f92fa8eb38c6aada97ffcbcb73d7c1d1e3802f235b3dea42d1fc4f9",
     "tests/atlas-coverage.test.cjs": "326fdf79cd67dc9601e46d9e5ab811268c6c4535abf1ec9dafb20fb4c67cf694",
@@ -18294,7 +18294,7 @@
     "tests/atlas-maps.test.cjs": "c4263bf7a334bba1253536ed3fa18db365448eeff8944834083c6c626f03476a",
     "tests/atlas-route-reference.test.cjs": "3d0b77da278482e2ccd86b24eb2ce543f2a30fbcc31e317da5e3deab4ff870ec",
     "tests/atlas-travel.test.cjs": "757a00d0a340d531990c576ed5937e659bf5affc5dbf4c72fe95914cdc7614ea",
-    "tests/atlas.browser.test.cjs": "f21fcbd907a124890a313e51f165f68cbd3884be1d28943eb822c7223a8e8c7c",
+    "tests/atlas.browser.test.cjs": "04565fdc3f669ac6dbb0a2eea0132bb874a380cc40c75a1b1a60d67b44b4dad5",
     "tests/fixtures/gen3.cjs": "22f087fb2f02cdb458a077fb5aa388b04bc1384f4979c52673085d19140099be",
     "tests/fixtures/gen4/default-names.expected.json": "89bc7b8dc79d9e0999ae77a10b90e896ef48f7689f2375a1dcca4e2b40443be4",
     "tests/fixtures/gen4/evolution-oracle.json": "e2db8e8f89992b5a93e18068657e36edebe597409911f69dc56aa73e4f0d0236",
@@ -18333,6 +18333,7 @@
     "tests/planner-model.test.cjs": "6bf7de4287d2e85377ceb9bc59fd3410f62288e3dbc95b064718f01e27eca806",
     "tests/platinum-atlas.test.cjs": "0175845c38a6ad43ffcc1e9a0efa09cacfe37334f4e20546ab2f95749b010272",
     "tests/platinum-evolution.test.cjs": "05df383db8857e440e19c44b013d21f1307bfabff6ed208836fb21bcdab78b30",
+    "tests/platinum-planner.test.cjs": "35e5189a5aae0df93b2fe968643dfa0ecf8e297e34ea66073ca84ff9f4709cb5",
     "tests/platinum-pokedex.test.cjs": "16c68856acd605c5b9dd87aac2adcb702ba0bbc3ee6c59b5b3d0bee55c68c040",
     "tests/platinum-reader.test.cjs": "dddce793bb07c018897936e090c757576dd10d857e15bc5a7bf2d0309e1f31dd",
     "tests/pokedex-reference.test.cjs": "30521d5d53f7fdcb04c109c9e4f3b4417fbe20745b9274f7216908e7a6c579dd",
@@ -18346,21 +18347,21 @@
     "trade/index.html": "941dfbfc6cc52279a3f3d23aa9f375b0501612ef2ed10ff171b281bf6aafb4ff"
   },
   "automatedTests": {
-    "command": "node --test --test-reporter=tap tests/adventures.test.cjs tests/atlas-caught.test.cjs tests/atlas-coverage.test.cjs tests/atlas-data.test.cjs tests/atlas-ev-training.test.cjs tests/atlas-kanto.test.cjs tests/atlas-location-details.test.cjs tests/atlas-location-encounters.test.cjs tests/atlas-map-links.test.cjs tests/atlas-maps.test.cjs tests/atlas-route-reference.test.cjs tests/atlas-travel.test.cjs tests/atlas.browser.test.cjs tests/gen3-pokemon.test.cjs tests/gen3-sectors.test.cjs tests/gen4-foundation.test.cjs tests/great-marsh.test.cjs tests/hgss-abilities.test.cjs tests/leafgreen-reader.test.cjs tests/machine-locations.test.cjs tests/planner-model.test.cjs tests/platinum-atlas.test.cjs tests/platinum-evolution.test.cjs tests/platinum-pokedex.test.cjs tests/platinum-reader.test.cjs tests/pokedex-reference.test.cjs tests/safari-audit.test.cjs tests/safari-engine.test.cjs tests/safari-initialization.test.cjs tests/safari-optimizer.test.cjs tests/safari-reference.test.cjs tests/shiny-transaction.test.cjs tests/trade.test.cjs",
+    "command": "node --test --test-reporter=tap tests/adventures.test.cjs tests/atlas-caught.test.cjs tests/atlas-coverage.test.cjs tests/atlas-data.test.cjs tests/atlas-ev-training.test.cjs tests/atlas-kanto.test.cjs tests/atlas-location-details.test.cjs tests/atlas-location-encounters.test.cjs tests/atlas-map-links.test.cjs tests/atlas-maps.test.cjs tests/atlas-route-reference.test.cjs tests/atlas-travel.test.cjs tests/atlas.browser.test.cjs tests/gen3-pokemon.test.cjs tests/gen3-sectors.test.cjs tests/gen4-foundation.test.cjs tests/great-marsh.test.cjs tests/hgss-abilities.test.cjs tests/leafgreen-reader.test.cjs tests/machine-locations.test.cjs tests/planner-model.test.cjs tests/platinum-atlas.test.cjs tests/platinum-evolution.test.cjs tests/platinum-planner.test.cjs tests/platinum-pokedex.test.cjs tests/platinum-reader.test.cjs tests/pokedex-reference.test.cjs tests/safari-audit.test.cjs tests/safari-engine.test.cjs tests/safari-initialization.test.cjs tests/safari-optimizer.test.cjs tests/safari-reference.test.cjs tests/shiny-transaction.test.cjs tests/trade.test.cjs",
     "timeoutMs": 300000,
     "browserWaitMs": 15000,
-    "startedAt": "2026-12-06T23:40:41.789Z",
-    "completedAt": "2026-12-06T23:44:34.632Z",
+    "startedAt": "2026-12-07T16:17:29.961Z",
+    "completedAt": "2026-12-07T16:19:47.407Z",
     "status": "passed",
-    "tests": 328,
-    "pass": 328,
+    "tests": 330,
+    "pass": 330,
     "fail": 0,
     "skipped": 0,
     "cancelled": 0,
     "exitCode": 0,
     "error": null,
     "log": "work/atlas-validation.tap",
-    "logSha256": "77807905c57b53996f896c8499a39bb5205d1b63b755eadc2575f4bd8561f94d",
+    "logSha256": "71e248cda7078c5e5b8911bef15954ac9b047a41480bd7a1d4f07ff5920c59f3",
     "testFiles": [
       "tests/adventures.test.cjs",
       "tests/atlas-caught.test.cjs",
@@ -18385,6 +18386,7 @@
       "tests/planner-model.test.cjs",
       "tests/platinum-atlas.test.cjs",
       "tests/platinum-evolution.test.cjs",
+      "tests/platinum-planner.test.cjs",
       "tests/platinum-pokedex.test.cjs",
       "tests/platinum-reader.test.cjs",
       "tests/pokedex-reference.test.cjs",
