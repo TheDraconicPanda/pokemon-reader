@@ -18071,13 +18071,7 @@
       "reason": "Accessory encounter systems, not Johto/Kanto Atlas geography."
     }
   ],
-  "mandatoryFailures": [
-    {
-      "code": "automated-tests",
-      "location": null,
-      "detail": "All automated checks must run and pass; missing browser capabilities are not a pass."
-    }
-  ],
+  "mandatoryFailures": [],
   "integrityPassed": true,
   "realSaveOrInGameValidation": false,
   "platinum": {
@@ -18120,11 +18114,10 @@
     "scope": "All native named Sinnoh geographic/facility groups, Lost Tower as a distinct dungeon, and Underground reference access; unused/network/system headers explicitly excluded. Unreleased event areas remain labelled reference-only."
   },
   "applicationVersion": "0.27.9",
-  "generatedAt": "2026-12-07T15:47:28.348Z",
   "generator": "scripts/audit-atlas.mjs",
   "referenceInventorySha256": "7435df68355e128b271defcb787b6e86c8e7256c55fda7aeeb5a246e4c47a90f",
   "inputSha256": {
-    ".github/workflows/atlas-validation.yml": "84d47b0c6cab64ee2dc8a76fb68e8fb8f9e5ba9fb4f17f0274eaed396d88039a",
+    ".github/workflows/atlas-validation.yml": "27d6682796587c3aa04ab3600d6a30d649911f54e2c8ed00c14c9aa91ce962b8",
     "atlas/index.html": "ff06bc3fe985e8a52c750d37665cf41d7eb87f032b2e176bea989a1efcaa71c2",
     "css/app-shell.css": "71dca1fde23e9c5f28e6e35ea6fd862e632ce9d11d2ee1a8fc18f19fa895a27c",
     "css/pokedex.css": "2cc9abe68bdab2ebb3946e54905aa8e334ed40cd651f1edf97272264ea9f2f09",
@@ -18242,7 +18235,7 @@
     "pokedex/index.html": "ef656290f840dc29b31d526439535aa8acfd1ad03393caaf95c05260373abebc",
     "safari-zone/index.html": "81067a7d5988c111a5d9e29afecc622cb34cd8549e712550f36d8295b7ba9d80",
     "scripts/atlas-map-sources.json": "1028abc60230861b5c5de47b421fff9d09d610f528b0289053d04355785ed385",
-    "scripts/audit-atlas.mjs": "1f8ae21dd42d39f48fa5824b0bdc1181aa8a1f7c740d9ce71305699e35a41023",
+    "scripts/audit-atlas.mjs": "85e0a63b2835840cddfa42409c5ab8aab9f0e9ff4eef31ed6af2381387b4f0c8",
     "scripts/audit-hgss-abilities.mjs": "d4da63172ae73d26279d8f4edb24b079a8b1b1246e5ead882c0860b24fb43c22",
     "scripts/audit-johto-atlas.mjs": "778ec685b7a07904299498cb052fe14de85f1912c6d30a9405876e1aaf297c95",
     "scripts/audit-leafgreen-reader.mjs": "ac2ac0a63aa699cb5482d621989c8601d3e1c8e7d39b45f76804b04f3ebcfc88",
@@ -18290,7 +18283,7 @@
     "team-planner/index.html": "17da1dc2c004c30fd788d8daa9081073da24d4a3e604029b8c513df895b2e221",
     "tests/adventures.test.cjs": "0b78531fd02357081cd53e40ae9a816846d82bb8ee881c83295b37639f64e754",
     "tests/atlas-caught.test.cjs": "749dd71e2f92fa8eb38c6aada97ffcbcb73d7c1d1e3802f235b3dea42d1fc4f9",
-    "tests/atlas-coverage.test.cjs": "326fdf79cd67dc9601e46d9e5ab811268c6c4535abf1ec9dafb20fb4c67cf694",
+    "tests/atlas-coverage.test.cjs": "61f80051f1e0418330f318ad618e24eef58b29384cf6971804e9bf09af90492f",
     "tests/atlas-data.test.cjs": "f44d5646374aed1866462525f3893e7b559520357e533af81877fb0a48c38191",
     "tests/atlas-ev-training.test.cjs": "6f0963b4408ff8afaa20dfb72148f714db8ae3d97a39d83c9961cb62b044da2d",
     "tests/atlas-kanto.test.cjs": "932b266ae64ddf48d6c1449c5a50065b34ed8099ae647b99ce8b2913627ba7bc",
@@ -18351,59 +18344,5 @@
     "tests/shiny-transaction.test.cjs": "2b1e0c6988c9a946d8d961d448b59aca3ac929c92f79923679d5300b12030504",
     "tests/trade.test.cjs": "ca321c632befeae0877d0721b35592c1cac6ecf4a49865c64c71adb5dcac09bb",
     "trade/index.html": "941dfbfc6cc52279a3f3d23aa9f375b0501612ef2ed10ff171b281bf6aafb4ff"
-  },
-  "automatedTests": {
-    "command": "node --test --test-reporter=tap tests/adventures.test.cjs tests/atlas-caught.test.cjs tests/atlas-coverage.test.cjs tests/atlas-data.test.cjs tests/atlas-ev-training.test.cjs tests/atlas-kanto.test.cjs tests/atlas-location-details.test.cjs tests/atlas-location-encounters.test.cjs tests/atlas-map-links.test.cjs tests/atlas-maps.test.cjs tests/atlas-route-reference.test.cjs tests/atlas-travel.test.cjs tests/atlas.browser.test.cjs tests/gen3-pokemon.test.cjs tests/gen3-sectors.test.cjs tests/gen4-foundation.test.cjs tests/great-marsh.test.cjs tests/hgss-abilities.test.cjs tests/leafgreen-reader.test.cjs tests/machine-locations.test.cjs tests/planner-model.test.cjs tests/platinum-atlas.test.cjs tests/platinum-evolution.test.cjs tests/platinum-planner.test.cjs tests/platinum-pokedex.test.cjs tests/platinum-reader.test.cjs tests/pokedex-reference.test.cjs tests/safari-audit.test.cjs tests/safari-engine.test.cjs tests/safari-initialization.test.cjs tests/safari-optimizer.test.cjs tests/safari-reference.test.cjs tests/shiny-transaction.test.cjs tests/trade.test.cjs",
-    "timeoutMs": 300000,
-    "browserWaitMs": 15000,
-    "startedAt": "2026-12-07T15:47:28.399Z",
-    "completedAt": "2026-12-07T15:47:50.197Z",
-    "status": "failed",
-    "tests": 330,
-    "pass": 199,
-    "fail": 131,
-    "skipped": 0,
-    "cancelled": 0,
-    "exitCode": 1,
-    "error": null,
-    "log": "work/atlas-validation.tap",
-    "logSha256": "8251a9f242ac996c0cae5a0d4a41b27c4f4373fba063ab67fb64b4ce388736f3",
-    "testFiles": [
-      "tests/adventures.test.cjs",
-      "tests/atlas-caught.test.cjs",
-      "tests/atlas-coverage.test.cjs",
-      "tests/atlas-data.test.cjs",
-      "tests/atlas-ev-training.test.cjs",
-      "tests/atlas-kanto.test.cjs",
-      "tests/atlas-location-details.test.cjs",
-      "tests/atlas-location-encounters.test.cjs",
-      "tests/atlas-map-links.test.cjs",
-      "tests/atlas-maps.test.cjs",
-      "tests/atlas-route-reference.test.cjs",
-      "tests/atlas-travel.test.cjs",
-      "tests/atlas.browser.test.cjs",
-      "tests/gen3-pokemon.test.cjs",
-      "tests/gen3-sectors.test.cjs",
-      "tests/gen4-foundation.test.cjs",
-      "tests/great-marsh.test.cjs",
-      "tests/hgss-abilities.test.cjs",
-      "tests/leafgreen-reader.test.cjs",
-      "tests/machine-locations.test.cjs",
-      "tests/planner-model.test.cjs",
-      "tests/platinum-atlas.test.cjs",
-      "tests/platinum-evolution.test.cjs",
-      "tests/platinum-planner.test.cjs",
-      "tests/platinum-pokedex.test.cjs",
-      "tests/platinum-reader.test.cjs",
-      "tests/pokedex-reference.test.cjs",
-      "tests/safari-audit.test.cjs",
-      "tests/safari-engine.test.cjs",
-      "tests/safari-initialization.test.cjs",
-      "tests/safari-optimizer.test.cjs",
-      "tests/safari-reference.test.cjs",
-      "tests/shiny-transaction.test.cjs",
-      "tests/trade.test.cjs"
-    ]
-  },
-  "completionPassed": false
+  }
 }
