@@ -18071,7 +18071,13 @@
       "reason": "Accessory encounter systems, not Johto/Kanto Atlas geography."
     }
   ],
-  "mandatoryFailures": [],
+  "mandatoryFailures": [
+    {
+      "code": "automated-tests",
+      "location": null,
+      "detail": "All automated checks must run and pass; missing browser capabilities are not a pass."
+    }
+  ],
   "integrityPassed": true,
   "realSaveOrInGameValidation": false,
   "platinum": {
@@ -18114,7 +18120,7 @@
     "scope": "All native named Sinnoh geographic/facility groups, Lost Tower as a distinct dungeon, and Underground reference access; unused/network/system headers explicitly excluded. Unreleased event areas remain labelled reference-only."
   },
   "applicationVersion": "0.27.9",
-  "generatedAt": "2026-12-06T23:40:41.739Z",
+  "generatedAt": "2026-12-07T15:47:28.348Z",
   "generator": "scripts/audit-atlas.mjs",
   "referenceInventorySha256": "7435df68355e128b271defcb787b6e86c8e7256c55fda7aeeb5a246e4c47a90f",
   "inputSha256": {
@@ -18191,9 +18197,9 @@
     "js/data/safari-reference.js": "85ba040d70507f86d67aad688bc55026d550ac37b8d5128fee91273f5cf0b221",
     "js/great-marsh-engine.js": "8d889df893573eaadf532429206a95100941407e85600e542a7504f9cdda38bf",
     "js/great-marsh.js": "d766fa5f0e6c7f694d1a741a6f0fcfc27f0e4c00a55967234737216c354c8368",
-    "js/planner-defaults.js": "ee26d90e91730285312c319f885870eac92e114fccac73db89d30b9cf21457b8",
-    "js/planner-model.js": "9fc035e5be9eec608d5cc88fd2413f412adaeb15599f485d7e1efc4f01030948",
-    "js/planner-save.js": "81cc4946e7c0b2b8ac0d2010c38cdecd8cf0db22b747e99a9d35f2a6a7aeed2d",
+    "js/planner-defaults.js": "ca257d0df944bdf51b1784ae5af22524832d7414a4b2c206cd5d9088a43bbddc",
+    "js/planner-model.js": "439b1fc4bdcbd1e716a4d80bf9a0f4e670cdbc1482dacde6664e00526187b8b2",
+    "js/planner-save.js": "446e1bf12ca382c9d3b4996902931f7253d8fc1b14ddabbd2c7c3692fe3b1cd3",
     "js/planner-store.js": "b09b02122aa345b27adde66e25bf2eac9af4ad69dac1b1b8c55ab9a2b6bd6f31",
     "js/pokedex.js": "b3b3643b8aac891df239fe89289e0c93b0eeb58bd2e67b59e8d477ff5d1d424f",
     "js/pokemon-level.js": "4839323b047d7101429d2a902d8ffe93f372d60f0c380e637e3630ca6a1ef508",
@@ -18281,7 +18287,7 @@
     "scripts/soulsilver-interior-rooms.json": "34c7f1ff040eec6425d18eb2826f8c8994ccbcd69ffc5904bcd209868f4f6856",
     "scripts/soulsilver-kanto-inventory.json": "2d65d8448d54e386d2dd64aa96a9bcdf7e1dad5a9915ce791448eb66d820d0b0",
     "scripts/soulsilver_encounters.py": "10c7129a0a6684469e24393b0492b73de40cb7399277316a6fa14bf704e918b5",
-    "team-planner/index.html": "67cc287102e7cbf9d17753435abb0e4ebde0213fa08578ac4af2c4b93c253233",
+    "team-planner/index.html": "17da1dc2c004c30fd788d8daa9081073da24d4a3e604029b8c513df895b2e221",
     "tests/adventures.test.cjs": "0b78531fd02357081cd53e40ae9a816846d82bb8ee881c83295b37639f64e754",
     "tests/atlas-caught.test.cjs": "749dd71e2f92fa8eb38c6aada97ffcbcb73d7c1d1e3802f235b3dea42d1fc4f9",
     "tests/atlas-coverage.test.cjs": "326fdf79cd67dc9601e46d9e5ab811268c6c4535abf1ec9dafb20fb4c67cf694",
@@ -18294,7 +18300,7 @@
     "tests/atlas-maps.test.cjs": "c4263bf7a334bba1253536ed3fa18db365448eeff8944834083c6c626f03476a",
     "tests/atlas-route-reference.test.cjs": "3d0b77da278482e2ccd86b24eb2ce543f2a30fbcc31e317da5e3deab4ff870ec",
     "tests/atlas-travel.test.cjs": "757a00d0a340d531990c576ed5937e659bf5affc5dbf4c72fe95914cdc7614ea",
-    "tests/atlas.browser.test.cjs": "f21fcbd907a124890a313e51f165f68cbd3884be1d28943eb822c7223a8e8c7c",
+    "tests/atlas.browser.test.cjs": "04565fdc3f669ac6dbb0a2eea0132bb874a380cc40c75a1b1a60d67b44b4dad5",
     "tests/fixtures/gen3.cjs": "22f087fb2f02cdb458a077fb5aa388b04bc1384f4979c52673085d19140099be",
     "tests/fixtures/gen4/default-names.expected.json": "89bc7b8dc79d9e0999ae77a10b90e896ef48f7689f2375a1dcca4e2b40443be4",
     "tests/fixtures/gen4/evolution-oracle.json": "e2db8e8f89992b5a93e18068657e36edebe597409911f69dc56aa73e4f0d0236",
@@ -18333,6 +18339,7 @@
     "tests/planner-model.test.cjs": "6bf7de4287d2e85377ceb9bc59fd3410f62288e3dbc95b064718f01e27eca806",
     "tests/platinum-atlas.test.cjs": "0175845c38a6ad43ffcc1e9a0efa09cacfe37334f4e20546ab2f95749b010272",
     "tests/platinum-evolution.test.cjs": "05df383db8857e440e19c44b013d21f1307bfabff6ed208836fb21bcdab78b30",
+    "tests/platinum-planner.test.cjs": "35e5189a5aae0df93b2fe968643dfa0ecf8e297e34ea66073ca84ff9f4709cb5",
     "tests/platinum-pokedex.test.cjs": "16c68856acd605c5b9dd87aac2adcb702ba0bbc3ee6c59b5b3d0bee55c68c040",
     "tests/platinum-reader.test.cjs": "dddce793bb07c018897936e090c757576dd10d857e15bc5a7bf2d0309e1f31dd",
     "tests/pokedex-reference.test.cjs": "30521d5d53f7fdcb04c109c9e4f3b4417fbe20745b9274f7216908e7a6c579dd",
@@ -18346,21 +18353,21 @@
     "trade/index.html": "941dfbfc6cc52279a3f3d23aa9f375b0501612ef2ed10ff171b281bf6aafb4ff"
   },
   "automatedTests": {
-    "command": "node --test --test-reporter=tap tests/adventures.test.cjs tests/atlas-caught.test.cjs tests/atlas-coverage.test.cjs tests/atlas-data.test.cjs tests/atlas-ev-training.test.cjs tests/atlas-kanto.test.cjs tests/atlas-location-details.test.cjs tests/atlas-location-encounters.test.cjs tests/atlas-map-links.test.cjs tests/atlas-maps.test.cjs tests/atlas-route-reference.test.cjs tests/atlas-travel.test.cjs tests/atlas.browser.test.cjs tests/gen3-pokemon.test.cjs tests/gen3-sectors.test.cjs tests/gen4-foundation.test.cjs tests/great-marsh.test.cjs tests/hgss-abilities.test.cjs tests/leafgreen-reader.test.cjs tests/machine-locations.test.cjs tests/planner-model.test.cjs tests/platinum-atlas.test.cjs tests/platinum-evolution.test.cjs tests/platinum-pokedex.test.cjs tests/platinum-reader.test.cjs tests/pokedex-reference.test.cjs tests/safari-audit.test.cjs tests/safari-engine.test.cjs tests/safari-initialization.test.cjs tests/safari-optimizer.test.cjs tests/safari-reference.test.cjs tests/shiny-transaction.test.cjs tests/trade.test.cjs",
+    "command": "node --test --test-reporter=tap tests/adventures.test.cjs tests/atlas-caught.test.cjs tests/atlas-coverage.test.cjs tests/atlas-data.test.cjs tests/atlas-ev-training.test.cjs tests/atlas-kanto.test.cjs tests/atlas-location-details.test.cjs tests/atlas-location-encounters.test.cjs tests/atlas-map-links.test.cjs tests/atlas-maps.test.cjs tests/atlas-route-reference.test.cjs tests/atlas-travel.test.cjs tests/atlas.browser.test.cjs tests/gen3-pokemon.test.cjs tests/gen3-sectors.test.cjs tests/gen4-foundation.test.cjs tests/great-marsh.test.cjs tests/hgss-abilities.test.cjs tests/leafgreen-reader.test.cjs tests/machine-locations.test.cjs tests/planner-model.test.cjs tests/platinum-atlas.test.cjs tests/platinum-evolution.test.cjs tests/platinum-planner.test.cjs tests/platinum-pokedex.test.cjs tests/platinum-reader.test.cjs tests/pokedex-reference.test.cjs tests/safari-audit.test.cjs tests/safari-engine.test.cjs tests/safari-initialization.test.cjs tests/safari-optimizer.test.cjs tests/safari-reference.test.cjs tests/shiny-transaction.test.cjs tests/trade.test.cjs",
     "timeoutMs": 300000,
     "browserWaitMs": 15000,
-    "startedAt": "2026-12-06T23:40:41.789Z",
-    "completedAt": "2026-12-06T23:44:34.632Z",
-    "status": "passed",
-    "tests": 328,
-    "pass": 328,
-    "fail": 0,
+    "startedAt": "2026-12-07T15:47:28.399Z",
+    "completedAt": "2026-12-07T15:47:50.197Z",
+    "status": "failed",
+    "tests": 330,
+    "pass": 199,
+    "fail": 131,
     "skipped": 0,
     "cancelled": 0,
-    "exitCode": 0,
+    "exitCode": 1,
     "error": null,
     "log": "work/atlas-validation.tap",
-    "logSha256": "77807905c57b53996f896c8499a39bb5205d1b63b755eadc2575f4bd8561f94d",
+    "logSha256": "8251a9f242ac996c0cae5a0d4a41b27c4f4373fba063ab67fb64b4ce388736f3",
     "testFiles": [
       "tests/adventures.test.cjs",
       "tests/atlas-caught.test.cjs",
@@ -18385,6 +18392,7 @@
       "tests/planner-model.test.cjs",
       "tests/platinum-atlas.test.cjs",
       "tests/platinum-evolution.test.cjs",
+      "tests/platinum-planner.test.cjs",
       "tests/platinum-pokedex.test.cjs",
       "tests/platinum-reader.test.cjs",
       "tests/pokedex-reference.test.cjs",
@@ -18397,5 +18405,5 @@
       "tests/trade.test.cjs"
     ]
   },
-  "completionPassed": true
+  "completionPassed": false
 }
