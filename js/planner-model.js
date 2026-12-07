@@ -3,6 +3,8 @@ import { TEAM, HMS, BENCH, PLATINUM_TEAM, PLATINUM_HMS, PLATINUM_BENCH } from '.
 const PLATINUM_DEFAULTS={PLATINUM_TEAM,PLATINUM_HMS,PLATINUM_BENCH};
 import { TEAM_FAMILIES, EV_KEYS } from './planner-save.js';
 import { gameReference } from './data/game-reference.js';
+
+export const defaultProgress = () => ({version:1, ready:{}, moves:{}, hmDone:{}, evDone:{}, benchNotes:{}, abilities:{}, natures:{}});
 export const speciesName = (id, gameId='soulsilver') => gameReference(gameId)?.species[id] || `Species #${id}`;
 export const moveName = (id, gameId='soulsilver') => gameReference(gameId)?.moves[id] || `Move #${id}`;
 export const natureName = (id, gameId='soulsilver') => gameReference(gameId)?.natures[id] || 'Unavailable';
