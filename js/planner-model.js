@@ -51,7 +51,7 @@ export function validatePlanner(plan) {
   }
   for (const hm of plan.goals.hms) {
     if (['move','owner','status','why'].some(key=>typeof hm[key]!=='string')) throw new Error('Incomplete HM goals.');
-    if (!REFERENCE.moves[hm.moveId] || moveId(hm.move) !== hm.moveId || hm.ownerId !== null && !team.some(p => p.id === hm.ownerId)) throw new Error('Invalid HM goals.');
+    if (!REFERENCE.moves[hm.moveId] || moveId(hm.move,plan.gameId) !== hm.moveId || hm.ownerId !== null && !team.some(p => p.id === hm.ownerId)) throw new Error('Invalid HM goals.');
   }
   for (const candidate of plan.goals.bench) if (['id','name','role','note'].some(key=>typeof candidate[key]!=='string') || !/^[a-z0-9-]+$/.test(candidate.id)) throw new Error('Invalid bench goals.');
   if (!plan.links || typeof plan.links !== 'object' || Array.isArray(plan.links)) throw new Error('Invalid Pokémon associations.');
