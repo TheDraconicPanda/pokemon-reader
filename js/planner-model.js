@@ -3,15 +3,15 @@ import { TEAM, HMS, BENCH, PLATINUM_TEAM, PLATINUM_HMS, PLATINUM_BENCH } from '.
 const PLATINUM_DEFAULTS={PLATINUM_TEAM,PLATINUM_HMS,PLATINUM_BENCH};
 import { TEAM_FAMILIES, EV_KEYS } from './planner-save.js';
 import { gameReference } from './data/game-reference.js';
-const REFERENCE = gameReference('soulsilver');
-
-export const defaultProgress = () => ({version:1, ready:{}, moves:{}, hmDone:{}, evDone:{}, benchNotes:{}, abilities:{}, natures:{}});
-export const speciesName = id => REFERENCE.species[id] || `Species #${id}`;
-export const moveName = id => REFERENCE.moves[id] || `Move #${id}`;
-export const natureName = id => REFERENCE.natures[id] || 'Unavailable';
+export const speciesName = (id, gameId='soulsilver') => gameReference(gameId)?.species[id] || `Species #${id}`;
+export const moveName = (id, gameId='soulsilver') => gameReference(gameId)?.moves[id] || `Move #${id}`;
+export const natureName = (id, gameId='soulsilver') => gameReference(gameId)?.natures[id] || 'Unavailable';
 const normalized = name => name.toLowerCase().replace(/[^a-z0-9]/g, '');
-const moveIds = new Map(Object.entries(REFERENCE.moves).map(([id,name]) => [normalized(name),Number(id)]));
-export const moveId = name => moveIds.get(normalized(name)) ?? null;
+export const moveId = (name, gameId='soulsilver') => {
+  const moves=gameReference(gameId)?.moves || {};
+  for (const [id,label] of Object.entries(moves)) if (normalized(label)===normalized(name)) return Number(id);
+  return null;
+};
 const targetIds = {kingdra:230,typhlosion:157,machamp:68,dragonite:149,ampharos:181,gengar:94};
 const targetNatures = {kingdra:[15,10],typhlosion:[10,15],machamp:[3],dragonite:[3,13],ampharos:[15],gengar:[10,15]};
 export function defaultGoals(gameId='soulsilver') {
