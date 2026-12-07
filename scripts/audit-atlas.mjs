@@ -188,26 +188,70 @@ async function runTests(){
  await mkdir(path.join(ROOT,'work'),{recursive:true});await writeFile(path.join(ROOT,'work/atlas-validation.tap'),output);
  return {command:'node '+args.join(' '),timeoutMs,browserWaitMs:Number(process.env.BROWSER_TEST_WAIT_MS)||15000,startedAt,completedAt:new Date().toISOString(),status:result.code===0&&tests>0&&pass===tests&&fail===0&&skipped===0&&cancelled===0?'passed':'failed',tests,pass,fail,skipped,cancelled,exitCode:result.code,error:result.error,log:'work/atlas-validation.tap',logSha256:sha(output),testFiles};
 }
-export const stableReport=r=>JSON.stringify(Object.fromEntries(Object.entries(r).filter(([k])=>!['automatedTests','generatedAt'].includes(k))));
+// The committed report contains only deterministic Atlas coverage and input evidence.
+// Per-run test results and CI freshness checks live in work/atlas-validation.json.
+const RUN_ONLY_FAILURES = new Set(['automated-tests','stale-committed-report','inputs-changed-during-validation']);
+export const stableReport = report => {
+ const stable = Object.fromEntries(Object.entries(report).filter(([key]) =>
+  !['automatedTests','generatedAt','completionPassed'].includes(key)
+ ));
+ if (Array.isArray(stable.mandatoryFailures)) {
+  stable.mandatoryFailures = stable.mandatoryFailures.filter(failure => !RUN_ONLY_FAILURES.has(failure.code));
+ }
+ return JSON.stringify(stable);
+};
 export async function main(args=process.argv.slice(2)){
- const reportFile='docs/atlas-coverage.json';let previous=null;
+ const reportFile='docs/atlas-coverage.json';
+ let previous=null;
  try{previous=await json(reportFile);}catch{}
  let report;
  try{
-  const input=await loadAtlasInputs();report=assessAtlas(input);
+  const input=await loadAtlasInputs();
+  report=assessAtlas(input);
   report.platinum=await auditPlatinumAtlas();
   report.mandatoryFailures.push(...report.platinum.mandatoryFailures.map(f=>({...f,gameId:'platinum'})));
+  report.integrityPassed=report.mandatoryFailures.length===0;
   await writeFile(path.join(ROOT,'docs/platinum-atlas-coverage.json'),JSON.stringify(report.platinum,null,2)+'\n');
-  const meta=await json('package.json');report.applicationVersion=meta.version;report.generatedAt=new Date().toISOString();report.generator='scripts/audit-atlas.mjs';report.referenceInventorySha256=sha(await readFile(path.join(ROOT,'scripts/soulsilver-atlas-reference-inventory.json')));report.inputSha256=await fingerprints();
-  report.automatedTests=args.includes('--report-only')?{status:'not-run',reason:'Report-only mode cannot satisfy completion.'}:await runTests();
-  if(JSON.stringify(report.inputSha256)!==JSON.stringify(await fingerprints()))report.mandatoryFailures.push({code:'inputs-changed-during-validation',location:null,detail:'Application or test inputs changed while validation was running; regenerate the report.'});
-  if(report.automatedTests.status!=='passed')report.mandatoryFailures.push({code:'automated-tests',location:null,detail:'All automated checks must run and pass; missing browser capabilities are not a pass.'});
-  report.completionPassed=report.mandatoryFailures.length===0&&report.coverage.overall.locationCoveragePercent===100&&report.coverage.overall.readyPercent===100;
-  if(args.includes('--check-committed')&&(!previous||stableReport(previous)!==stableReport(report))){report.mandatoryFailures.push({code:'stale-committed-report',location:null,detail:'Run npm run validate:atlas and commit the regenerated report.'});report.completionPassed=false;}
- }catch(e){report={schemaVersion:1,gameId:'soulsilver',completionPassed:false,mandatoryFailures:[{code:'audit-error',location:null,detail:e.stack||String(e)}]};}
+  const meta=await json('package.json');
+  report.applicationVersion=meta.version;
+  report.generator='scripts/audit-atlas.mjs';
+  report.referenceInventorySha256=sha(await readFile(path.join(ROOT,'scripts/soulsilver-atlas-reference-inventory.json')));
+  report.inputSha256=await fingerprints();
+ }catch(error){
+  report={schemaVersion:1,gameId:'soulsilver',integrityPassed:false,mandatoryFailures:[{code:'audit-error',location:null,detail:error.stack||String(error)}]};
+ }
+ // Persist only stable coverage data. The CI artifact below carries run-specific evidence.
  await writeFile(path.join(ROOT,reportFile),JSON.stringify(report,null,2)+'\n');
- console.log(JSON.stringify({report:reportFile,coverage:report.coverage,platinumCoverage:report.platinum?.coverage,automatedTests:report.automatedTests,mandatoryFailures:report.mandatoryFailures,completionPassed:report.completionPassed},null,2));
- if(!report.completionPassed)process.exitCode=1;
- return report;
+
+ const reportOnly=args.includes('--report-only');
+ const automatedTests=reportOnly
+  ? {status:'not-run',reason:'Report-only mode cannot satisfy completion.'}
+  : await runTests();
+ const validationFailures=[...(report.mandatoryFailures||[])];
+ if(report.inputSha256 && JSON.stringify(report.inputSha256)!==JSON.stringify(await fingerprints())){
+  validationFailures.push({code:'inputs-changed-during-validation',location:null,detail:'Application or test inputs changed while validation was running; regenerate the report.'});
+ }
+ if(automatedTests.status!=='passed'){
+  validationFailures.push({code:'automated-tests',location:null,detail:'All automated checks must run and pass; missing browser capabilities are not a pass.'});
+ }
+ if(args.includes('--check-committed')&&(!previous||stableReport(previous)!==stableReport(report))){
+  validationFailures.push({code:'stale-committed-report',location:null,detail:'The committed deterministic Atlas report does not match the generated report. Regenerate and commit docs/atlas-coverage.json.'});
+ }
+ const coverageComplete=Boolean(report.coverage?.overall?.locationCoveragePercent===100&&report.coverage?.overall?.readyPercent===100);
+ const stableCoveragePassed=Boolean(report.integrityPassed&&coverageComplete);
+ const validation={
+  schemaVersion:1,
+  generatedAt:new Date().toISOString(),
+  report:reportFile,
+  stableCoveragePassed,
+  automatedTests,
+  mandatoryFailures:validationFailures,
+  completionPassed:stableCoveragePassed&&validationFailures.length===0&&automatedTests.status==='passed'
+ };
+ await mkdir(path.join(ROOT,'work'),{recursive:true});
+ await writeFile(path.join(ROOT,'work/atlas-validation.json'),JSON.stringify(validation,null,2)+'\n');
+ console.log(JSON.stringify({report:reportFile,coverage:report.coverage,platinumCoverage:report.platinum?.coverage,stableCoveragePassed,automatedTests,mandatoryFailures:validationFailures,completionPassed:validation.completionPassed},null,2));
+ if(!validation.completionPassed)process.exitCode=1;
+ return validation;
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url)await main();
