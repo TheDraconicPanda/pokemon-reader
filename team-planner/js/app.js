@@ -183,7 +183,7 @@ function renderTeam() {
     const body=document.createElement('div');body.className='member-details';body.dataset.member=member.id;body.hidden=member.id!==detailMember;
     const mainTitle=document.createElement('h3');mainTitle.textContent='Main team';body.append(mainTitle,paragraph('Started as '+member.origin,'species'),paragraph(member.role,'role'),tracking(member));
     const ability=progress.actual && plan.gameId==='soulsilver' ? SOULSILVER_POKEDEX.abilities[progress.actual.abilityId]?.name : null;
-    body.append(checked(member.id,'Planned ability: '+member.ability,'abilities',progress.linked ? Boolean(ability && member.ability.toLowerCase().split(' / ').includes(ability.toLowerCase())) : null,'ability-'));
+    body.append(checked(member.id,'Planned ability: '+member.ability,'abilities',progress.linked && plan.gameId==='soulsilver' ? Boolean(ability && member.ability.toLowerCase().split(' / ').includes(ability.toLowerCase())) : null,'ability-'));
     body.append(natureInfo(member));
     natureOptions(member).forEach((id,i)=>{
       const preferred=member.natureIds.includes(id);
