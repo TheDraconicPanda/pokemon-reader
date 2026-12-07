@@ -117,7 +117,7 @@ function tracking(member,context='team') {
     box.append(paragraph('Current moves: '+actual.moves.filter(move=>move.id).map(move=>moveName(move.id,plan.gameId)).join(' · ')));
   } else if(plan.links[member.id]?.identity) {
     box.append(paragraph(progress.status==='ambiguous' ? 'Multiple Pokémon share this identity. Choose the intended Pokémon for this snapshot.' : 'Not found in latest save. Association preserved.','link-status'));
-    if(progress.lastKnown)box.append(paragraph(`Last known: ${progress.lastKnown.nickname || speciesName(progress.lastKnown.speciesId,plan.gameId)} · ${speciesName(progress.lastKnown.speciesId,plan.gameId)} · ${progress.lastKnown.location} · ${natureName(progress.lastKnown.natureId,plan.gameId) · ${plan.links[member.id].lastSeenAt}`));
+    if(progress.lastKnown)box.append(paragraph(`Last known: ${progress.lastKnown.nickname || speciesName(progress.lastKnown.speciesId,plan.gameId)} · ${speciesName(progress.lastKnown.speciesId,plan.gameId)} · ${progress.lastKnown.location} · ${natureName(progress.lastKnown.natureId,plan.gameId)} · ${plan.links[member.id].lastSeenAt}`));
   } else {
     box.append(paragraph(progress.candidates.length ? 'Choose a saved Pokémon. PC candidates are never assigned automatically.' : 'No eligible Pokémon found. Manual progress is enabled.'));
   }
@@ -212,7 +212,7 @@ function renderTeam() {
     body.append(hmTitle,hmList,evTitle,evList);
     if(member.id===detailMember) {
       $('#member-title').textContent=member.name;
-      const identity=cardIdentity(member);identity.querySelector('.card-species').remove();identity.querySelector('.card-name').textContent=progress.actual?.nickname || speciesName(progress.actual?.speciesId || member.speciesId);
+      const identity=cardIdentity(member);identity.querySelector('.card-species').remove();identity.querySelector('.card-name').textContent=progress.actual?.nickname || speciesName(progress.actual?.speciesId || member.speciesId,plan.gameId);
       content.append(identity,body);
     } else card.append(body);
     grid.append(card);
