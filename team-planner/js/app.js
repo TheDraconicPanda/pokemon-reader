@@ -92,7 +92,7 @@ function tracking(member,context='team') {
   for(const candidate of progress.candidates) {
     const groupName=candidate.recordKind==='party' ? 'Party' : 'PC';
     if(!groups.has(groupName)){const group=document.createElement('optgroup');group.label=groupName;groups.set(groupName,group);select.append(group);}
-    groups.get(groupName).append(new Option(`${candidate.nickname || speciesName(candidate.speciesId,plan.gameId)} · ${speciesName(candidate.speciesId)} · ${candidate.location}`,candidate.token));
+    groups.get(groupName).append(new Option(`${candidate.nickname || speciesName(candidate.speciesId,plan.gameId)} · ${speciesName(candidate.speciesId,plan.gameId)} · ${candidate.location}`,candidate.token));
   }
   if(!progress.candidates.length) {
     select.replaceChildren(new Option('No eligible Pokémon found','manual'));select.disabled=true;
@@ -112,12 +112,12 @@ function tracking(member,context='team') {
   label.append(select);box.append(label);
   if(progress.actual) {
     const actual=progress.actual;
-    box.append(paragraph(`Current: ${actual.nickname || speciesName(actual.speciesId,plan.gameId)} · ${speciesName(actual.speciesId)} · ${actual.location}${actual.level ? ' · Level '+actual.level : ''}`,'actual-pokemon'));
+    box.append(paragraph(`Current: ${actual.nickname || speciesName(actual.speciesId,plan.gameId)} · ${speciesName(actual.speciesId,plan.gameId)} · ${actual.location}${actual.level ? ' · Level '+actual.level : ''}`,'actual-pokemon'));
     box.append(paragraph(`Evolution: ${progress.evolved ? 'Target reached' : 'Target: '+speciesName(member.speciesId,plan.gameId)} · Nature: ${natureName(actual.natureId,plan.gameId)} (${progress.nature ? 'matches goal' : 'does not match goal'})`));
     box.append(paragraph('Current moves: '+actual.moves.filter(move=>move.id).map(move=>moveName(move.id,plan.gameId)).join(' · ')));
   } else if(plan.links[member.id]?.identity) {
     box.append(paragraph(progress.status==='ambiguous' ? 'Multiple Pokémon share this identity. Choose the intended Pokémon for this snapshot.' : 'Not found in latest save. Association preserved.','link-status'));
-    if(progress.lastKnown)box.append(paragraph(`Last known: ${progress.lastKnown.nickname || speciesName(progress.lastKnown.speciesId)} · ${speciesName(progress.lastKnown.speciesId)} · ${progress.lastKnown.location} · ${natureName(progress.lastKnown.natureId)} · ${plan.links[member.id].lastSeenAt}`));
+    if(progress.lastKnown)box.append(paragraph(`Last known: ${progress.lastKnown.nickname || speciesName(progress.lastKnown.speciesId,plan.gameId)} · ${speciesName(progress.lastKnown.speciesId,plan.gameId)} · ${progress.lastKnown.location} · ${natureName(progress.lastKnown.natureId,plan.gameId) · ${plan.links[member.id].lastSeenAt}`));
   } else {
     box.append(paragraph(progress.candidates.length ? 'Choose a saved Pokémon. PC candidates are never assigned automatically.' : 'No eligible Pokémon found. Manual progress is enabled.'));
   }
@@ -187,7 +187,7 @@ function renderTeam() {
     body.append(natureInfo(member));
     natureOptions(member).forEach((id,i)=>{
       const preferred=member.natureIds.includes(id);
-      const row=checked(member.id+':'+id,preferred ? `${i+1}. ${natureName(id)}` : natureName(id),'natures',progress.linked ? Boolean(progress.actual?.natureId===id) : null,'nature-');
+      const row=checked(member.id+':'+id,preferred ? `${i+1}. ${natureName(id,plan.gameId)}` : natureName(id,plan.gameId),'natures',progress.linked ? Boolean(progress.actual?.natureId===id) : null,'nature-');
       if(!preferred) {const comment=document.createElement('em');comment.textContent='— Current nature; not on the preferred list';row.append(comment);row.classList.add('current-nature');}
       body.append(row);
     });
