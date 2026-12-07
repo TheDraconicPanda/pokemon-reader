@@ -1,7 +1,7 @@
 // Only the EV snapshot crosses pages; raw save bytes stay in Reader memory.
 const KEY = 'pokemon-reader-planner-save-v1';
 export const EV_KEYS = { HP:'hp', Attack:'attack', Defense:'defense', 'Special Attack':'specialAttack', 'Special Defense':'specialDefense', Speed:'speed' };
-export const TEAM_FAMILIES = { kingdra:[116,117,230], typhlosion:[155,156,157], machamp:[66,67,68], dragonite:[147,148,149], ampharos:[179,180,181], gengar:[92,93,94] };
+export const TEAM_FAMILIES = { kingdra:[116,117,230], typhlosion:[155,156,157], machamp:[66,67,68], dragonite:[147,148,149], ampharos:[179,180,181], gengar:[92,93,94], empoleon:[393,394,395], staraptor:[396,397,398], roserade:[406,315,407], garchomp:[443,444,445], magmortar:[240,126,467], electivire:[239,125,466] };
 export function snapshotSave(result, name) {
   if (!result.valid) throw new Error('Select a valid SoulSilver save');
   const records = [...(result.party || []), ...(result.storage?.boxes || []).flatMap(box => box.pokemon || [])];
