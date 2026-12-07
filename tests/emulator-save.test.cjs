@@ -1,0 +1,97 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {webcrypto} = require('node:crypto');
+
+const originalIndexedDB = globalThis.indexedDB;
+const originalCrypto = globalThis.crypto;
+
+function makeDatabase(record) {
+  return {
+    objectStoreNames: {contains: name => name === 'saves'},
+    transaction(storeName, mode) {
+      assert.equal(storeName, 'saves');
+      assert.equal(mode, 'readonly');
+      return {
+        objectStore(name) {
+          assert.equal(name, 'saves');
+          return {
+            get(key) {
+              assert.match(key, /^[a-f0-9]{64}$/i);
+              const request = {};
+              queueMicrotask(() => {
+                request.result = record;
+                request.onsuccess?.();
+              });
+              return request;
+            }
+          };
+        }
+      };
+    },
+    close() {}
+  };
+}
+
+function installDatabase(record) {
+  const db = makeDatabase(record);
+  globalThis.crypto = webcrypto;
+  globalThis.indexedDB = {
+    open(name) {
+      assert.equal(name, 'reader-browser-b1');
+      const request = {};
+      queueMicrotask(() => {
+        request.result = db;
+        request.onsuccess?.();
+      });
+      return request;
+    }
+  };
+}
+
+async function hash(bytes) {
+  return [...new Uint8Array(await webcrypto.subtle.digest('SHA-256', bytes))]
+    .map(byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+test('loads the latest checksum-valid cartridge save without writing to storage', async () => {
+  const bytes = new Uint8Array([1, 2, 3, 4]);
+  installDatabase({current: {bytes, hash: await hash(bytes), at: 123}});
+  const {loadEmulatorCartridgeSave} = await import('../js/emulator-save.js');
+  const result = await loadEmulatorCartridgeSave('a'.repeat(64));
+  assert.deepEqual([...result.bytes], [1, 2, 3, 4]);
+  assert.equal(result.savedAt, 123);
+  assert.equal(result.recovered, false);
+});
+
+test('falls back to the previous checksum-valid cartridge save', async () => {
+  const bytes = new Uint8Array([9, 8, 7]);
+  installDatabase({
+    current: {bytes: new Uint8Array([0]), hash: 'invalid'},
+    previous: {bytes, hash: await hash(bytes), at: 456}
+  });
+  const {loadEmulatorCartridgeSave} = await import('../js/emulator-save.js');
+  const result = await loadEmulatorCartridgeSave('b'.repeat(64));
+  assert.deepEqual([...result.bytes], [9, 8, 7]);
+  assert.equal(result.savedAt, 456);
+  assert.equal(result.recovered, true);
+});
+
+test('returns null when no cartridge save exists', async () => {
+  installDatabase(undefined);
+  const {loadEmulatorCartridgeSave} = await import('../js/emulator-save.js');
+  assert.equal(await loadEmulatorCartridgeSave('c'.repeat(64)), null);
+});
+
+test('rejects a corrupted save and invalid ROM identifiers', async () => {
+  installDatabase({current: {bytes: new Uint8Array([1, 2]), hash: 'not-the-digest'}});
+  const {loadEmulatorCartridgeSave} = await import('../js/emulator-save.js');
+  await assert.rejects(loadEmulatorCartridgeSave('d'.repeat(64)), /integrity check/);
+  await assert.rejects(loadEmulatorCartridgeSave('not-a-rom-hash'), /valid cartridge identifier/);
+});
+
+test.after(() => {
+  if (originalIndexedDB === undefined) delete globalThis.indexedDB;
+  else globalThis.indexedDB = originalIndexedDB;
+  if (originalCrypto === undefined) delete globalThis.crypto;
+  else globalThis.crypto = originalCrypto;
+});

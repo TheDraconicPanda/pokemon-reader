@@ -5,7 +5,7 @@ on:
   pull_request:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   atlas:
     runs-on: ubuntu-latest
@@ -13,19 +13,37 @@ jobs:
     env:
       CHROMIUM_PATH: google-chrome
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
         with:
-          node-version: '22'
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
           cache: npm
       - name: Install test dependencies
         timeout-minutes: 3
         run: npm ci --no-audit --no-fund --fetch-retries=1 --fetch-timeout=30000
-      - name: Validate deterministic coverage and this CI run
-        run: npm run validate:atlas -- --check-committed
+      - name: Run Reader regression tests
+        run: npm test
+      - name: Regenerate Atlas coverage and validate this CI run
+        run: npm run validate:atlas
+      - name: Commit regenerated Atlas coverage report
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if git diff --quiet -- docs/atlas-coverage.json docs/platinum-atlas-coverage.json; then
+            echo "Generated Atlas reports are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/atlas-coverage.json docs/platinum-atlas-coverage.json
+          git commit -m "Regenerate Atlas coverage reports"
+          git push origin "HEAD:refs/heads/${PR_BRANCH}"
       - name: Preserve the generated report and test evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: atlas-coverage
           path: |

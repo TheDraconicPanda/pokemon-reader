@@ -7,6 +7,7 @@ import { hgssSprite, typeBadges } from './species-presentation.js';
 import { snapshotSave, rememberSave } from './planner-save.js';
 import { createSnapshot, snapshotResult, listProfiles, getActiveProfile, persistSnapshot, selectProfile, preserveLegacyPlanner, trainerKey } from './adventures.js';
 import { detectSave } from "./saves/index.js";
+import { loadEmulatorCartridgeSave } from './emulator-save.js';
 import { getAvailableEvolutions } from "./saves/gen4-evolution.js";
 import { evolveSavePokemon } from './saves/evolution-transaction.js';
 import { evolutionExportName, abilityRepairExportName } from './saves/gen4-container.js';
@@ -287,7 +288,8 @@ async function initializeAdventures() {
     warning.textContent = `Existing Planner data was kept unchanged; its migration copy could not be created: ${error.message}`;
   }
   try {
-    const profile = await getActiveProfile();
+    const fromEmulator = new URLSearchParams(location.search).get('source') === 'emulator';
+    const profile = fromEmulator ? null : await getActiveProfile();
     if (revision !== loadRevision) return;
     await refreshProfiles(profile?.id);
     await restoreAdventure(profile, revision);
@@ -300,7 +302,41 @@ async function initializeAdventures() {
     document.querySelector('.app').dataset.adventureLoading = 'false';
   }
 }
-initializeAdventures();
+async function loadEmulatorSaveIfRequested() {
+  const params = new URLSearchParams(location.search);
+  if (params.get('source') !== 'emulator') return;
+
+  const fileStatus = document.querySelector('#file-status');
+  const romHash = params.get('romHash');
+  const gameCode = params.get('gameCode');
+  const expectedGame = gameCode === 'IPGE' ? 'soulsilver' : gameCode === 'CPUE' ? 'platinum' : null;
+
+  fileStatus.className = 'status';
+  fileStatus.textContent = 'Loading the current Emulator cartridge save…';
+  try {
+    if (!expectedGame) throw new Error('This Emulator cartridge is not a supported Reader game. SoulSilver and Platinum are supported.');
+    const snapshot = await loadEmulatorCartridgeSave(romHash);
+    if (!snapshot) {
+      fileStatus.className = 'status error';
+      fileStatus.textContent = 'No cartridge save exists yet. Save normally in the game, then open Reader again.';
+      return;
+    }
+    const parsed = detectSave(snapshot.bytes);
+    if (!parsed.valid || parsed.gameId !== expectedGame) {
+      throw new Error('The latest cartridge save did not pass Reader validation for the loaded game.');
+    }
+    await handleFile(new File([snapshot.bytes], `emulator-${expectedGame}.sav`, {type:'application/octet-stream'}));
+    if (document.querySelector('.app').dataset.saveLoaded === 'true') {
+      const recovery = snapshot.recovered ? ' Previous valid save copy was used.' : '';
+      fileStatus.textContent = `${fileStatus.textContent} Loaded directly from Emulator storage.${recovery}`;
+    }
+  } catch (error) {
+    fileStatus.className = 'status error';
+    fileStatus.textContent = `Could not load the Emulator cartridge save: ${error.message}`;
+  }
+}
+
+initializeAdventures().then(loadEmulatorSaveIfRequested);
 
 document.querySelector("#load-save").addEventListener("click", () => {
   resetFileInfo();
