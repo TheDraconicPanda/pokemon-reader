@@ -288,7 +288,8 @@ async function initializeAdventures() {
     warning.textContent = `Existing Planner data was kept unchanged; its migration copy could not be created: ${error.message}`;
   }
   try {
-    const profile = await getActiveProfile();
+    const fromEmulator = new URLSearchParams(location.search).get('source') === 'emulator';
+    const profile = fromEmulator ? null : await getActiveProfile();
     if (revision !== loadRevision) return;
     await refreshProfiles(profile?.id);
     await restoreAdventure(profile, revision);
