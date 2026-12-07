@@ -37,7 +37,9 @@ export function normalizeProgress(state) {
   }
   return {...defaultProgress(),...structuredClone(state)};
 }
-export function newPlanner(name = 'SoulSilver / Mando', adventureId = null, goals = defaultGoals(), state = defaultProgress(), gameId='soulsilver') {
+export function newPlanner(name = null, adventureId = null, goals = null, state = defaultProgress(), gameId='soulsilver') {
+  name ||= gameId==='platinum' ? 'Platinum campaign' : 'SoulSilver / Mando';
+  goals ||= defaultGoals(gameId);
   const now = new Date().toISOString();
   return {id:crypto.randomUUID(),schemaVersion:2,gameId,adventureId,name,goals:structuredClone(goals),state:normalizeProgress(state),links:{},revision:0,createdAt:now,updatedAt:now};
 }
