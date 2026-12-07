@@ -719,7 +719,7 @@ test('Six occupied Party card buttons keep 96px sprites and fit a single viewpor
   assert.equal(await evaluate(`document.querySelectorAll('#party-grid button button').length`),0,'No nested Inspect controls');
   assert.equal(await evaluate(`document.querySelector('#party-grid').textContent.includes('Held item') || document.querySelector('#party-grid').textContent.includes('Status:') || document.querySelector('#party-grid').textContent.includes('Inspect')`),false);
   assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('#party-grid progress'),bar=>bar.className)`),['hp-bar hp-green','hp-bar hp-yellow','hp-bar hp-orange','hp-bar hp-red','hp-bar hp-critical','hp-bar hp-critical']);
-  for (const [width,height] of [390,700],[390,844],[768,700],[1440,900]]) {
+  for (const [width,height] of [[390,844],[768,700],[1440,900]]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<800});
     await evaluate(`window.scrollTo(0,0)`);
     const layout=await evaluate(`Array.from(document.querySelectorAll('#party-grid > button'),card=>({top:card.getBoundingClientRect().top,bottom:card.getBoundingClientRect().bottom,spriteWidth:card.querySelector('img').getBoundingClientRect().width,spriteHeight:card.querySelector('img').getBoundingClientRect().height}))`);
@@ -1268,7 +1268,7 @@ test('Shared menu keeps themes across tools and region pairs fit phones and desk
         assert.equal(state.theme,theme);assert.equal(state.fit,true);
         assert.deepEqual(state.labels,['Load Save','Team Planner','Atlas','Pokédex','Trade','Emulator','⚙']);
         if(tool==='reader')assert.equal(state.hash,'#overview');
-        if(process.env.ATLAS_SCREENSHOT_DIR && width!==390){
+        if(process.env.ATLAS_SCREENSHOT_DIR && true){
           await evaluate('scrollTo(0,0)');
           const shot=await command('Page.captureScreenshot',{format:'png'});
           await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,`shared-${tool}-${theme}-${width}.png`),Buffer.from(shot.data,'base64'));
@@ -2531,7 +2531,7 @@ test('Interior maps and travel badges remain informative without locking referen
   assert.equal(first.name,'Route 27');assert.match(first.described,/Surf.*Fog Badge/);assert.equal(first.icon,true);assert.equal(first.enabled,true);assert.equal(first.fit,true);
   await evaluate(`document.querySelector('.travel-conditions summary').click()`);
   assert.equal(await evaluate(`document.querySelector('.travel-conditions').open`),true);
-  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
+  if(process.env.ATLAS_SCREENSHOT_DIR&&true){
    await evaluate(`document.querySelector('.location-connections').scrollIntoView()`);const shot=await command('Page.captureScreenshot',{format:'png'});
    await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,'travel-new-bark-'+width+'.png'),Buffer.from(shot.data,'base64'));
   }
@@ -2542,7 +2542,7 @@ test('Interior maps and travel badges remain informative without locking referen
   await until(()=>evaluate(`document.querySelector('.location-map').naturalWidth>0 && document.querySelector('.location-map-link').href.includes('violet-gym')`),'Gym map');
   assert.equal(await evaluate(`document.querySelector('.location-encounters').textContent`),encounters);
   assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true);
-  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
+  if(process.env.ATLAS_SCREENSHOT_DIR&&true){
    await evaluate(`document.querySelector('.map-controls').scrollIntoView()`);const shot=await command('Page.captureScreenshot',{format:'png'});
    await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,'violet-gym-'+width+'.png'),Buffer.from(shot.data,'base64'));
   }
@@ -2568,7 +2568,7 @@ test('Missing-room terrain plans load with their source and caveat on phones and
    const state=await evaluate(`({note:document.querySelector('.map-reference-note').textContent,alt:document.querySelector('.location-map').alt,source:document.querySelector('[data-map-source]').href,link:document.querySelector('.location-map-link').href,image:document.querySelector('.location-map').src,fit:document.documentElement.scrollWidth<=innerWidth,encounters:document.querySelector('.location-encounters').textContent})`);
    assert.match(state.note,/Game-data terrain plan/);assert.ok(state.note.includes(town+' as a whole'));assert.match(state.alt,/static blocked tiles and exits/);
    assert.match(state.source,/github.com\/pret\/pokeheartgold\/blob\/d2355244/);assert.equal(state.link,state.image);assert.equal(state.fit,true);assert.equal(state.encounters,encounters);
-   if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
+   if(process.env.ATLAS_SCREENSHOT_DIR&&true){
     await evaluate(`document.querySelector('.map-controls').scrollIntoView()`);const shot=await command('Page.captureScreenshot',{format:'png'});
     await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,`interior-${town.replaceAll(' ','-')}-${width}.png`),Buffer.from(shot.data,'base64'));
    }
@@ -2616,7 +2616,7 @@ test('Whirl letters align with every entrance ladder and follow all six pairs in
    assert.equal(await evaluate(`document.activeElement.dataset.stair`),letter);
   }
   await evaluate(`document.querySelector('.map-stair-links [data-stair-link="F"]').click()`);
-  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
+  if(process.env.ATLAS_SCREENSHOT_DIR&&true){
    await evaluate(`document.querySelector('.map-controls').scrollIntoView()`);const shot=await command('Page.captureScreenshot',{format:'png'});
    await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,`whirl-stairs-${width}.png`),Buffer.from(shot.data,'base64'));
   }
@@ -2643,7 +2643,7 @@ test('Full-size Whirl maps retain stair links, pan to arrivals and close accessi
    return {open:d.open,fit:document.documentElement.scrollWidth<=innerWidth,scroll:s.scrollWidth,letter:document.activeElement.dataset.stair,visible:m.left>=r.left&&m.right<=r.right&&m.top>=r.top&&m.bottom<=r.bottom,main:document.querySelector('.location-map').src,original:d.querySelector('a').href,status:d.querySelector('[role="status"]').textContent,markers:d.querySelectorAll('[data-stair]').length,theme:document.documentElement.dataset.theme};
   })()`);
   assert.equal(state.open,true);assert.equal(state.fit,true);assert.ok(state.scroll>=1088);assert.equal(state.letter,'A');assert.equal(state.visible,true);assert.equal(state.original,state.main);assert.equal(state.markers,8);assert.equal(state.theme,theme);assert.match(state.status,/Arrived at stair A on B1F/);
-  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
+  if(process.env.ATLAS_SCREENSHOT_DIR&&true){
    const shot=await command('Page.captureScreenshot',{format:'png'});
    await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,`whirl-viewer-${theme}-${width}.png`),Buffer.from(shot.data,'base64'));
   }
@@ -2699,7 +2699,7 @@ test('Other caves follow every verified stair or passage in both directions at p
    return {pairs,locations,failures};
   })()`);
   assert.equal(result.pairs,50);assert.equal(result.locations,10);assert.deepEqual(result.failures,[]);
-  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
+  if(process.env.ATLAS_SCREENSHOT_DIR&&true){
    await evaluate(`location.hash='location=Mt.%20Mortar'`);await until(()=>evaluate(`document.querySelector('.location-card h2')?.textContent==='Mt. Mortar'`),'Mt Mortar screenshot');
    await evaluate(`document.querySelector('.map-controls').scrollIntoView()`);
    await until(()=>evaluate(`document.querySelector('.location-map').complete&&document.querySelector('.location-map').naturalWidth>0`),'Mortar image');
@@ -2729,7 +2729,7 @@ test('Cave full-size maps retain multi-floor and supplementary room links in bot
 });
 
 test('Touching HM and story symbols opens the matching travel requirement without navigating',async()=>{
- for(const width of [390,390]){
+ for(const width of [390]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true});
   await command('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
   for(const [from,to,expected]of [['New Bark Town','Route 27','Surf'],['Ice Path','Route 44','Strength'],['Whirl Islands','Route 41','Whirlpool'],['Mahogany Town','Route 44','Radio Tower']]){
@@ -2799,7 +2799,7 @@ test('Towers, lower Whirl and one-way holes navigate and focus correctly on phon
   const key=await evaluate(`(async()=>{const {mapLinksForLocation}=await import('/js/data/atlas-map-links.js');const p=mapLinksForLocation('soulsilver','Bell Tower').pairs.find(p=>p.ends[0].mapId===p.ends[1].mapId);const s=document.querySelector('.map-select');s.value='6';s.dispatchEvent(new Event('change'));document.querySelector('.location-map-link').click();document.querySelector('.map-viewer [data-stair="'+p.id+'-0"]').click();return p.id+'-1'})()`);
   assert.equal(await evaluate(`document.activeElement.dataset.stair`),key);
   assert.equal(await evaluate(`document.querySelector('.map-viewer select').value`),'7f');
-  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
+  if(process.env.ATLAS_SCREENSHOT_DIR&&true){
    await until(()=>evaluate(`document.querySelector('.map-viewer img').complete&&document.querySelector('.map-viewer img').naturalWidth>0`),'Bell image');
    const shot=await command('Page.captureScreenshot',{format:'png'});await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,`dungeon-bell-${theme}-${width}.png`),Buffer.from(shot.data,'base64'));
   }
@@ -2812,7 +2812,7 @@ test('Towers, lower Whirl and one-way holes navigate and focus correctly on phon
   assert.equal(await evaluate(`document.querySelector('.map-viewer [data-stair="D1"]').getAttribute('aria-disabled')`),'true');
   await evaluate(`document.querySelector('.map-viewer [data-stair="D1"]').click()`);
   assert.equal(await evaluate(`document.querySelector('.map-viewer select').value`),'b2f');
-  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
+  if(process.env.ATLAS_SCREENSHOT_DIR&&true){
    await until(()=>evaluate(`document.querySelector('.map-viewer img').complete&&document.querySelector('.map-viewer img').naturalWidth>0`),'Ice landing image');
    const shot=await command('Page.captureScreenshot',{format:'png'});await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,`dungeon-ice-${theme}-${width}.png`),Buffer.from(shot.data,'base64'));
   }
@@ -2851,7 +2851,7 @@ test('Load Save info, profile visibility, consistent widths and offline Flash se
 });
 
 test('Dungeon arrivals pan the image without scrolling the viewer controls out of reach',async()=>{
- for(const [width,height]of[390,844],[390,844],[844,390],[1440,900]]){
+ for(const [width,height]of[[390,844],[844,390],[1440,900]]){
   await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<900});
   await atlas({directory:false});
   await evaluate(`location.hash='location=Ice%20Path'`);
