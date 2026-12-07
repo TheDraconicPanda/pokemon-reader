@@ -31,3 +31,29 @@ export const EV_LOCATIONS = {
   "Special Defense":"Surf Route 27 (Tentacool / Tentacruel)",
   "Speed":"Sprout Tower daytime or Diglett's Cave (Rattata / Diglett)"
 };
+
+
+// Platinum campaign goals. These are separate from the established SoulSilver / Mando plan.
+export const PLATINUM_TEAM = [
+  { id:"empoleon", name:"Empoleon", origin:"Piplup", role:"Bulky special attacker and primary Water HM user", ability:"Torrent", nature:"Modest (+Special Attack, −Attack)", moves:[["Surf","Strong special STAB and required traversal"],["Ice Beam","Coverage"],["Flash Cannon","Steel STAB"],["Open slot — undecided","To be finalized during the campaign"]], temporary:["Waterfall","Strength","Rock Smash"], evs:[["Special Attack",252],["HP",252],["Defense",4]], note:"Keep the starter as a permanent team member." },
+  { id:"staraptor", name:"Staraptor", origin:"Starly", role:"Fast physical attacker and Flying traversal", ability:"Intimidate", nature:"Jolly (+Speed, −Special Attack)", moves:[["Brave Bird","Flying STAB"],["Close Combat","Fighting coverage"],["Return","Reliable physical STAB"],["Open slot — undecided","To be finalized during the campaign"]], temporary:["Fly","Defog"], evs:[["Attack",252],["Speed",252],["HP",4]], note:"Defog is a temporary field move; Fly is retained for convenience." },
+  { id:"roserade", name:"Roserade", origin:"Budew", role:"Fast special Grass attacker", ability:"Natural Cure", nature:"Timid (+Speed, −Attack)", moves:[["Grass Knot","Grass STAB"],["Sludge Bomb","Poison STAB"],["Giga Drain","Recovery and Grass coverage"],["Open slot — undecided","To be finalized during the campaign"]], temporary:["Cut"], evs:[["Special Attack",252],["Speed",252],["HP",4]], note:"Evolve Budew through friendship during daytime, then Roselia with a Shiny Stone." },
+  { id:"garchomp", name:"Garchomp", origin:"Gible", role:"Physical sweeper and Ground coverage", ability:"Sand Veil", nature:"Jolly (+Speed, −Special Attack)", moves:[["Earthquake","Ground STAB"],["Dragon Claw","Dragon STAB"],["Crunch","Coverage"],["Open slot — undecided","To be finalized during the campaign"]], temporary:["Rock Climb"], evs:[["Attack",252],["Speed",252],["HP",4]], note:"Gible is obtained in Wayward Cave; Rock Climb is an exploration move." },
+  { id:"magmortar", name:"Magmortar", origin:"Magby", role:"Special Fire attacker with broad coverage", ability:"Flame Body", nature:"Timid (+Speed, −Attack)", moves:[["Flamethrower","Reliable Fire STAB"],["Thunderbolt","Coverage"],["Psychic","Coverage"],["Open slot — undecided","To be finalized during the campaign"]], temporary:[], evs:[["Special Attack",252],["Speed",252],["HP",4]], note:"Magby is imported from SoulSilver and must be traded/evolved in its first evolutionary stage as planned." },
+  { id:"electivire", name:"Electivire", origin:"Elekid", role:"Physical Electric attacker with Ice coverage", ability:"Motor Drive", nature:"Jolly (+Speed, −Special Attack)", moves:[["Thunder Punch","Electric STAB"],["Ice Punch","Coverage"],["Brick Break","Fighting coverage"],["Open slot — undecided","To be finalized during the campaign"]], temporary:[], evs:[["Attack",252],["Speed",252],["HP",4]], note:"Elekid is imported from SoulSilver and evolves through the Electabuzz trade evolution." }
+];
+export const PLATINUM_HMS = [
+  { move:"Surf", owner:"Empoleon", status:"Final set", why:"Strong special STAB and essential traversal." },
+  { move:"Waterfall", owner:"Empoleon", status:"Temporary", why:"Required for late-game traversal." },
+  { move:"Strength", owner:"Empoleon", status:"Temporary", why:"Useful exploration move." },
+  { move:"Rock Smash", owner:"Empoleon", status:"Temporary", why:"Required for exploration; remove when no longer needed." },
+  { move:"Fly", owner:"Staraptor", status:"Travel utility", why:"Convenient fast travel." },
+  { move:"Defog", owner:"Staraptor", status:"Temporary", why:"Field utility; remove after the fog routes." },
+  { move:"Cut", owner:"Roserade", status:"Temporary", why:"Exploration access; remove after required routes." },
+  { move:"Rock Climb", owner:"Garchomp", status:"Temporary", why:"Late-game exploration access." }
+];
+export const PLATINUM_BENCH = [
+  { id:"luxray", name:"Luxray", role:"Electric physical attacker.", note:"Alternative if the imported Electivire is unavailable." },
+  { id:"mamoswine", name:"Mamoswine", role:"Ice/Ground physical attacker.", note:"Optional alternative for additional Ice coverage." },
+  { id:"lucario", name:"Lucario", role:"Fighting/Steel mixed attacker.", note:"Optional alternative if the party needs a different Fighting role." }
+];
