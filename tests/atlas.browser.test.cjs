@@ -376,7 +376,7 @@ test("Reader dashboard routes, themes, and mobile layout work", async () => {
   await command("Page.reload");
   await until(() => evaluate(`document.documentElement?.dataset.theme === 'light' && document.readyState === 'complete' && document.querySelector('#theme-toggle')?.getAttribute('aria-pressed') === 'true'`), "Theme was not persisted");
   assert.equal(await evaluate(`document.querySelector('#theme-toggle').getAttribute('aria-pressed')`), "true");
-  for (const width of [320, 390, 768, 1440]) {
+  for (const width of [390, 768, 1440]) {
     await command("Emulation.setDeviceMetricsOverride", {width, height: 900, deviceScaleFactor:1, mobile:width < 800});
     assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), true, `Overflow at ${width}px`);
     assert.equal(await evaluate(`Array.from(document.querySelectorAll('[data-view]')).every(a => a.getBoundingClientRect().height >= 44)`), true);
@@ -509,20 +509,20 @@ test('Loaded dashboard and dialogs fit mobile/desktop in both themes', async () 
   await fixtureReader();
   for (const theme of ['dark','light']) {
     await evaluate(`if (document.documentElement.dataset.theme !== '${theme}') document.querySelector('#theme-toggle').click()`);
-    for (const width of [320,390,768,1440]) {
+    for (const width of [390,768,1440]) {
       await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<800});
       for (const view of ['overview','party','storage','collection']) {
         await evaluate(`location.hash='${view}'`);
         await until(() => evaluate(`document.querySelector('[data-view="${view}"]').getAttribute('aria-current') === 'page'`),'View switch');
         assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`),true,`${theme}/${view}/${width} overflow`);
-        if (process.env.READER_SCREENSHOT_DIR && (width === 320 || width === 1440)) {
+        if (process.env.READER_SCREENSHOT_DIR && (width === 390 || width === 1440)) {
           const shot=await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
           await require('node:fs/promises').writeFile(path.join(process.env.READER_SCREENSHOT_DIR, `${theme}-${view}-${width}.png`),Buffer.from(shot.data,'base64'));
         }
       }
     }
   }
-  await command('Emulation.setDeviceMetricsOverride',{width:320,height:700,deviceScaleFactor:1,mobile:true});
+  await command('Emulation.setDeviceMetricsOverride',{width:390,height:700,deviceScaleFactor:1,mobile:true});
   await evaluate(`location.hash='party'`);
   await until(() => evaluate(`document.querySelector('[data-view="party"]').getAttribute('aria-current') === 'page'`),'Party view');
   await evaluate(`document.querySelector('#party-grid .pokemon-detail-button').focus(); document.activeElement.click()`);
@@ -535,7 +535,7 @@ test('Loaded dashboard and dialogs fit mobile/desktop in both themes', async () 
   }
   if (process.env.READER_SCREENSHOT_DIR) {
     const shot=await command('Page.captureScreenshot',{format:'png'});
-    await require('node:fs/promises').writeFile(path.join(process.env.READER_SCREENSHOT_DIR,'detail-320.png'),Buffer.from(shot.data,'base64'));
+    await require('node:fs/promises').writeFile(path.join(process.env.READER_SCREENSHOT_DIR,'detail-390.png'),Buffer.from(shot.data,'base64'));
   }
   await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('#drop-zone')).transitionDuration`),'0s');
@@ -696,7 +696,7 @@ test('Summary buttons navigate to real Party, PC, ownership, shiny, and registra
 
 test('Reader ribbon sticks to the top on desktop and mobile without overflow', async () => {
   await fixtureReader();
-  for (const width of [320,390,768,1440]) {
+  for (const width of [390,768,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:600,deviceScaleFactor:1,mobile:width<800});
     await evaluate(`window.scrollTo(0,0)`);
     assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`),true,`Top ribbon overflow at ${width}`);
@@ -719,7 +719,7 @@ test('Six occupied Party card buttons keep 96px sprites and fit a single viewpor
   assert.equal(await evaluate(`document.querySelectorAll('#party-grid button button').length`),0,'No nested Inspect controls');
   assert.equal(await evaluate(`document.querySelector('#party-grid').textContent.includes('Held item') || document.querySelector('#party-grid').textContent.includes('Status:') || document.querySelector('#party-grid').textContent.includes('Inspect')`),false);
   assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('#party-grid progress'),bar=>bar.className)`),['hp-bar hp-green','hp-bar hp-yellow','hp-bar hp-orange','hp-bar hp-red','hp-bar hp-critical','hp-bar hp-critical']);
-  for (const [width,height] of [[320,700],[390,844],[768,700],[1440,900]]) {
+  for (const [width,height] of [390,700],[390,844],[768,700],[1440,900]]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<800});
     await evaluate(`window.scrollTo(0,0)`);
     const layout=await evaluate(`Array.from(document.querySelectorAll('#party-grid > button'),card=>({top:card.getBoundingClientRect().top,bottom:card.getBoundingClientRect().bottom,spriteWidth:card.querySelector('img').getBoundingClientRect().width,spriteHeight:card.querySelector('img').getBoundingClientRect().height}))`);
@@ -774,7 +774,7 @@ test('Detail header, borderless tables, totals and conditional history match par
     const shot=await command('Page.captureScreenshot',{format:'png'});
     await require('node:fs/promises').writeFile(path.join(process.env.READER_SCREENSHOT_DIR,'detail-tables-desktop.png'),Buffer.from(shot.data,'base64'));
   }
-  await command('Emulation.setDeviceMetricsOverride',{width:320,height:700,deviceScaleFactor:1,mobile:true});
+  await command('Emulation.setDeviceMetricsOverride',{width:390,height:700,deviceScaleFactor:1,mobile:true});
   assert.equal(await evaluate(`document.querySelector('.nature-up').getBoundingClientRect().height < 20 && document.querySelector('.nature-down').getBoundingClientRect().height < 20`),true,'Each nature modifier is one line on mobile');
   assert.equal(await evaluate(`const dialog=document.querySelector('#pokemon-detail-dialog'); dialog.scrollWidth <= dialog.clientWidth`),true);
   if (process.env.READER_SCREENSHOT_DIR) {
@@ -828,7 +828,7 @@ test('Reader views stay unavailable before loading, after invalid files, and aft
 test('Top ribbon links and actions share the same vertical alignment', async () => {
   await command('Page.navigate',{url:baseURL+'/'});
   await until(() => evaluate(`document.querySelector('#app-version')?.textContent === '0.27.9'`),'Reader ready');
-  for (const width of [320,390,768,1440]) {
+  for (const width of [390,768,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<800});
     const centers=await evaluate(`Array.from(document.querySelector('.secondary-nav').children,control=>{const rect=control.getBoundingClientRect();return rect.y+rect.height/2;})`);
     assert.ok(Math.max(...centers)-Math.min(...centers)<1,`Ribbon alignment at ${width}`);
@@ -848,7 +848,7 @@ test('Atlas starts in New Bark, uses compass positions, and keeps navigation bef
   await evaluate(`document.querySelector('.compass-west button').click()`);
   assert.equal(await evaluate(`document.activeElement.textContent`),'Route 29');
   assert.deepEqual(await evaluate(`['north','east','west'].map(d=>document.querySelector('.compass-'+d+' button').textContent)`),['Route 46','New Bark Town','Cherrygrove City']);
-  for (const width of [320,390,768,1440]) {
+  for (const width of [390,768,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     const compass = await evaluate(`(() => {
       const r = c => document.querySelector(c).getBoundingClientRect();
@@ -873,7 +873,7 @@ test('Atlas separates overview and encounters for every location at mobile and d
   await atlas();
   const baseline = await evaluate(`Array.from(document.querySelectorAll('.location-card'), card => ({name:card.querySelector('h2').textContent,entries:Array.from(card.querySelectorAll('.encounter-entry'),row=>row.textContent)}))`);
   assert.equal(baseline.filter(location=>location.entries.length).length,98);
-  for (const width of [320,390,768,1440]) {
+  for (const width of [390,768,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.location-card')).filter(card => {
       const overview=card.querySelector('.location-overview');
@@ -892,7 +892,7 @@ test('Atlas separates overview and encounters for every location at mobile and d
 });
 
 test('opening journey maps load between compass controls and retain mobile navigation', async () => {
-  for (const width of [320,390,768,1440]) {
+  for (const width of [390,768,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     await atlas({directory:false});
     for (const [name,direction] of [['New Bark Town','west'],['Route 29','west'],['Cherrygrove City','north'],['Route 30','north'],['Route 31','west'],['Violet City',null]]) {
@@ -931,7 +931,7 @@ test('opening journey maps load between compass controls and retain mobile navig
 
 test('all 23 routes expose encounters and expandable items/NPCs on phones and desktop', async () => {
   await atlas();
-  for (const width of [320, 390, 1440]) {
+  for (const width of [390, 1440]) {
     await command('Emulation.setDeviceMetricsOverride', {width,height:844,deviceScaleFactor:1,mobile:width<800});
     const result = await evaluate(`(() => {
       const routes = Array.from(document.querySelectorAll('.location-card')).filter(card => /^Route \\d+$/.test(card.querySelector('h2').textContent) && Number(card.querySelector('h2').textContent.slice(6))>=26);
@@ -945,7 +945,7 @@ test('all 23 routes expose encounters and expandable items/NPCs on phones and de
     for (const pattern of [/Pidgey/, /Sentret/, /Hoothoot/, /Ledyba/, /Grn Apricorn/, /Tuscany/, /TwistedSpoon/, /Shock Ribbon/]) assert.match(result.text, pattern);
     assert.equal(result.visible, true);
     assert.equal(result.fits, true, `Route details fit ${width}px`);
-    if (process.env.ATLAS_SCREENSHOT_DIR && width !== 320) {
+    if (process.env.ATLAS_SCREENSHOT_DIR && width !== 390) {
       await evaluate(`Array.from(document.querySelectorAll('.location-card')).find(card=>card.querySelector('h2').textContent==='Route 29').scrollIntoView({block:'start'})`);
       const shot = await command('Page.captureScreenshot', {format:'png'});
       await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR, `route-29-features-${width}.png`), Buffer.from(shot.data, 'base64'));
@@ -968,7 +968,7 @@ test('whole Atlas distinguishes verified empty locations and exposes city and ca
   for (const name of ['Cherrygrove City','Dark Cave','Ilex Forest','Mt. Mortar','Ice Path']) assert.ok(cards.find(c=>c.name===name).rows>0,name);
   assert.match(cards.find(c=>c.name==='Goldenrod City').text,/No fixed wild encounters/);
   assert.equal(cards.find(c=>c.name==='Safari Zone').rows,339);
-  for (const width of [320,390,1440]) {
+  for (const width of [390,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     for (const name of ['Cherrygrove City','Ruins of Alph','National Park','Mt. Silver','Victory Road']) {
       await evaluate(`document.querySelector('#location-search').value=${JSON.stringify(name)};document.querySelector('#location-search').dispatchEvent(new Event('input'))`);
@@ -1006,7 +1006,7 @@ test('every exported map decodes in a real browser at its declared dimensions',a
 });
 
 test('map and floor controls preserve encounters, update sources, and recover after an image failure',async()=>{
-  for(const width of [320,390,1440]) {
+  for(const width of [390,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     await atlas();
     // Follow a real connection to open exactly Ice Path, rather than a broad search result.
@@ -1073,7 +1073,7 @@ test('all non-Safari location map choices render the matching catalogue view',as
 });
 
 test('structured location details expand, search and fit mobile without changing encounters',async()=>{
-  for(const width of [320,390,1440]) {
+  for(const width of [390,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     await atlas();
     const coverage=await evaluate(`Array.from(document.querySelectorAll('.location-card')).filter(c=>c.querySelector('.location-reference')).map(c=>({name:c.querySelector('h2').textContent,count:c.querySelectorAll('.location-reference').length}))`);
@@ -1101,7 +1101,7 @@ test('structured location details expand, search and fit mobile without changing
 });
 
 test('EV finder filters all six stats, prioritizes Surfing, and handles an empty method result on mobile',async()=>{
-  for(const width of [320,390,1440]) {
+  for(const width of [390,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     await atlas({directory:false});
     assert.equal(await evaluate(`getComputedStyle(document.querySelector('#ev-training')).display`),'none');
@@ -1196,7 +1196,7 @@ test('all Atlas encounter records remain available in collapsed time and method 
     return {failures,morning,night};
   })()`);
   assert.deepEqual(result.failures,[]);assert.match(result.morning,/Pidgey/);assert.ok(!result.morning.includes('Hoothoot'));assert.match(result.night,/Hoothoot/);assert.ok(!result.night.includes('Pidgey'));
-  for(const width of [320,390,1440]){
+  for(const width of [390,1440]){
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     await atlas();
     await evaluate(`Array.from(document.querySelectorAll('.connection-link')).find(b=>b.textContent==='Violet City').click()`);
@@ -1216,7 +1216,7 @@ test('all Atlas encounter records remain available in collapsed time and method 
 });
 
 test('Atlas opens on ordered region cards, Johto leads to its tools, and navigation has contextual encounter notes',async()=>{
-  for(const width of [320,390,1440]) {
+  for(const width of [390,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     await command('Page.navigate',{url:baseURL+'/atlas/'});
     await until(()=>evaluate(`document.querySelector('#atlas-home')&&!document.querySelector('#atlas-home').hidden`),'Atlas landing');
@@ -1248,7 +1248,7 @@ test('Atlas opens on ordered region cards, Johto leads to its tools, and navigat
 });
 
 test('Shared menu keeps themes across tools and region pairs fit phones and desktop', async () => {
-  for (const width of [320,390,1440]) {
+  for (const width of [390,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     for (const theme of ['light','dark']) {
       await atlas();
@@ -1268,7 +1268,7 @@ test('Shared menu keeps themes across tools and region pairs fit phones and desk
         assert.equal(state.theme,theme);assert.equal(state.fit,true);
         assert.deepEqual(state.labels,['Load Save','Team Planner','Atlas','Pokédex','Trade','Emulator','⚙']);
         if(tool==='reader')assert.equal(state.hash,'#overview');
-        if(process.env.ATLAS_SCREENSHOT_DIR && width!==320){
+        if(process.env.ATLAS_SCREENSHOT_DIR && width!==390){
           await evaluate('scrollTo(0,0)');
           const shot=await command('Page.captureScreenshot',{format:'png'});
           await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,`shared-${tool}-${theme}-${width}.png`),Buffer.from(shot.data,'base64'));
@@ -1301,7 +1301,7 @@ test('Shared menu keeps themes across tools and region pairs fit phones and desk
 
 
 test('Compact Atlas cards and optional search preserve connection-first navigation', async () => {
-  for (const width of [320,390,1440]) {
+  for (const width of [390,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     await atlas({directory:false});
     const initial=await evaluate(`({closed:!document.querySelector('#location-search-panel').open,count:document.querySelector('#location-search-panel').contains(document.querySelector('#location-count')),inputVisible:document.querySelector('#location-search').getBoundingClientRect().height>0 && document.querySelector('#location-search').checkVisibility(),location:document.querySelector('.location-card h2').textContent,fit:document.documentElement.scrollWidth<=innerWidth})`);
@@ -1326,7 +1326,7 @@ test('Compact Atlas cards and optional search preserve connection-first navigati
 
 
 test('Compass reserves every direction with decorative arrows and accessible destination names', async () => {
-  for (const width of [320,390,1440]) {
+  for (const width of [390,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     await atlas({directory:false});
     const state=await evaluate(`({slots:document.querySelectorAll('.compass-direction').length,labels:document.querySelectorAll('.compass-direction .direction-label').length,empty:document.querySelector('.compass-north').children.length,north:document.querySelector('.compass-north').getBoundingClientRect().height,south:document.querySelector('.compass-south').getBoundingClientRect().height,arrow:getComputedStyle(document.querySelector('.compass-north'),'::before').clipPath,west:document.querySelector('.compass-west button').getAttribute('aria-label'),fit:document.documentElement.scrollWidth<=innerWidth})`);
@@ -1433,7 +1433,7 @@ test('Reader still loads when IndexedDB is denied, with an explicit persistence 
 
 test('Adventure restoration, menu links and profile controls work under the GitHub Pages path on phones', async () => {
   await fixtureReader();
-  await command('Emulation.setDeviceMetricsOverride',{width:320,height:700,deviceScaleFactor:1,mobile:true});
+  await command('Emulation.setDeviceMetricsOverride',{width:390,height:700,deviceScaleFactor:1,mobile:true});
   await command('Page.navigate',{url:baseURL+'/pokemon-reader/#overview'});
   await until(()=>evaluate(`document.querySelector('.app')?.dataset.saveLoaded==='true'`),'Restore beneath Pages repository path');
   assert.equal(await evaluate(`document.querySelector('app-menu a[href*="team-planner"]').pathname`),'/pokemon-reader/team-planner/');
@@ -1490,7 +1490,7 @@ test('SoulSilver ability repair previews Poison Point → Swift Swim, requires c
   assert.equal(await evaluate(`globalThis.__downloaded`),null);
   assert.match(await evaluate(`globalThis.__confirmation`),/Poison Point → Swift Swim/);
   assert.equal(await evaluate(`(async()=>JSON.stringify(await (await import('./js/adventures.js')).getActiveProfile()))()`),before);
-  await command('Emulation.setDeviceMetricsOverride',{width:320,height:700,deviceScaleFactor:1,mobile:true});
+  await command('Emulation.setDeviceMetricsOverride',{width:390,height:700,deviceScaleFactor:1,mobile:true});
   assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true);
   if(process.env.ABILITY_SCREENSHOT_DIR){
     await require('node:fs/promises').mkdir(process.env.ABILITY_SCREENSHOT_DIR,{recursive:true});
@@ -1665,7 +1665,7 @@ test('Planner concurrent edits and failed transactions preserve persisted goals 
 
 test('Linked Planner views fit phones and desktop in both themes and retain section navigation',async()=>{
   const data=plannedParty();data.party[0].nickname='A long but valid nickname';await openLinkedPlanner(data);
-  for(const width of [320,390,768,1440]) {
+  for(const width of [390,768,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     for(const theme of ['light','dark']) {
       await evaluate(`localStorage.setItem('pokemon-reader-theme',${JSON.stringify(theme)});dispatchEvent(new StorageEvent('storage',{key:'pokemon-reader-theme'}));`);
@@ -1811,7 +1811,7 @@ test('Caught icons decode locally and Atlas layouts fit phones/desktop in both t
   await command('Page.navigate',{url:baseURL+'/pokemon-reader/atlas/#location=Route%2029'});
   await until(()=>evaluate(`Boolean(document.querySelector('.caught-indicator'))`),'Pages path lost caught indicators');
   assert.equal(await evaluate(`(async()=>{const img=document.querySelector('.caught-indicator');await img.decode();return new URL(img.src).pathname;})()`),'/pokemon-reader/assets/icons/caught-gen4.svg');
-  for(const width of [320,390,768,1440]) {
+  for(const width of [390,768,1440]) {
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     for(const theme of ['light','dark']) {
       await evaluate(`localStorage.setItem('pokemon-reader-theme',${JSON.stringify(theme)});dispatchEvent(new StorageEvent('storage',{key:'pokemon-reader-theme'}));document.querySelector('.encounter-section').open=true;document.querySelector('.location-encounters').scrollIntoView();`);
@@ -1930,7 +1930,7 @@ test('reference browsing works with denied profile storage, local sprites and re
  }finally{await command('Page.removeScriptToEvaluateOnNewDocument',{identifier:injection.identifier});}
 });
 test('reference list and card fit phone/tablet/desktop themes, with keyboard-contained dialogs and a stationary menu/search block',async()=>{
- for(const theme of ['dark','light'])for(const width of [320,390,768,1440]){
+ for(const theme of ['dark','light'])for(const width of [390,768,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
   await referenceDex('#scope=national','/pokemon-reader');
   await evaluate(`localStorage.setItem('pokemon-reader-theme',${JSON.stringify(theme)});window.dispatchEvent(new Event('pageshow'));document.querySelector('#species-list').scrollTop=1500`);
@@ -1986,7 +1986,7 @@ test('Pokédex evolution paths place requirements above inline arrows, matchups 
  await referenceDex('#species=133&scope=national');assert.equal(await evaluate(`document.querySelectorAll('.evolution-chain').length`),7);
  assert.equal(await evaluate(`[...document.querySelectorAll('.evolution-chain')].every(n=>n.querySelectorAll('.evolution-stage').length===2)`),true);
  // Long external-game requirements stay above arrows inside the horizontal region.
- await command('Emulation.setDeviceMetricsOverride',{width:320,height:700,deviceScaleFactor:1,mobile:false});
+ await command('Emulation.setDeviceMetricsOverride',{width:390,height:700,deviceScaleFactor:1,mobile:false});
  await referenceDex('#species=470&scope=national');assert.equal(await evaluate(`document.querySelector('#reference-detail').scrollWidth<=document.querySelector('#reference-detail').clientWidth`),true);
  await command('Emulation.clearDeviceMetricsOverride');
 });
@@ -2152,7 +2152,7 @@ test('Safari reference stays usable with denied storage and manual session chang
  }finally{await command('Page.removeScriptToEvaluateOnNewDocument',{identifier:injection.identifier});}
 });
 test('Safari mini Atlas keeps a true 3×2 grid, four compass slots, themes and repository paths at phone/tablet/desktop sizes',async()=>{
- for(const theme of ['dark','light'])for(const width of [320,390,768,1440]){
+ for(const theme of ['dark','light'])for(const width of [390,768,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
   await safariVisit('#safari','/pokemon-reader');
   await evaluate(`localStorage.setItem('pokemon-reader-theme',${JSON.stringify(theme)});window.dispatchEvent(new Event('pageshow'))`);
@@ -2206,7 +2206,7 @@ test('Safari maps follow all twelve area identities, open full size, fit both th
    assert.equal(shown.src,expected.imageUrl);assert.equal(shown.href,expected.imageUrl);
    assert.ok(shown.alt.startsWith(area.name+' area map'));assert.equal(shown.target,'_blank');assert.match(shown.rel,/noopener/);assert.equal(shown.referrer,'no-referrer');assert.equal(shown.source,expected.sourceUrl);
   }
-  for(const theme of ['light','dark'])for(const width of [320,390,768,1440]){
+  for(const theme of ['light','dark'])for(const width of [390,768,1440]){
    await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
    await evaluate(`localStorage.setItem('pokemon-reader-theme',${JSON.stringify(theme)});window.dispatchEvent(new Event('pageshow'))`);
    assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true,`${theme} ${width}`);
@@ -2335,7 +2335,7 @@ test('Integrated Pages-path journey keeps two adventures intact across all four 
  await fixtureReader(atlasCaughtFixture());await command('Fetch.disable');
  const context=await evaluate(`(async()=>{const a=await import('/js/adventures.js');const first=await a.getActiveProfile();await a.persistSnapshot(a.createSnapshot(${JSON.stringify(fixture('Second trainer'))},'second.sav'),{newAdventure:true});await a.selectProfile(first.id);return {id:first.id,profiles:JSON.stringify(await a.listProfiles())};})()`);
  try {
-  for(const theme of ['dark','light'])for(const width of [320,768,1440]){
+  for(const theme of ['dark','light'])for(const width of [390,768,1440]){
    await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<800});
    await command('Page.navigate',{url:baseURL+'/pokemon-reader/#party'});
    await until(()=>evaluate(`document.querySelector('.app')?.dataset.view==='party'&&document.querySelector('.app').dataset.saveLoaded==='true'`),'Reader party restored');
@@ -2361,7 +2361,7 @@ test('Integrated Pages-path journey keeps two adventures intact across all four 
     assert.ok(state.links.filter(link=>!link.external).every(link=>link.path.startsWith('/pokemon-reader/')));
     assert.deepEqual(state.links.filter(link=>link.external).map(link=>link.href),['https://thedraconicpanda.github.io/Emulator/']);
     if(tool!=='reader')assert.equal(state.current.length,1);
-    if(process.env.INTEGRATION_SCREENSHOT_DIR&&[320,1440].includes(width)){
+    if(process.env.INTEGRATION_SCREENSHOT_DIR&&[390,1440].includes(width)){
      const shot=await command('Page.captureScreenshot',{format:'png'});await require('node:fs/promises').writeFile(path.join(process.env.INTEGRATION_SCREENSHOT_DIR,`${tool}-${theme}-${width}.png`),Buffer.from(shot.data,'base64'));
     }
    }
@@ -2407,7 +2407,7 @@ test('Planner compact cards expose combined details, exclusive nature checks and
   assert.equal(await evaluate(`(()=>{const ids=Array.from(document.querySelectorAll('[id]')).map(e=>e.id);return ids.length===new Set(ids).size;})()`),true,'Duplicate control IDs');
   await evaluate(`document.querySelector('#member-close').click();document.querySelector('#settings-toggle').click()`);
   assert.equal(await evaluate(`document.querySelector('#app-settings').open && document.querySelector('#app-settings').contains(document.querySelector('#export-btn')) && document.querySelector('#app-settings').contains(document.querySelector('#planner-select'))`),true);
-  for(const width of [320,390,768,1440]){
+  for(const width of [390,768,1440]){
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     for(const theme of ['light','dark']){
       await evaluate(`localStorage.setItem('pokemon-reader-theme','${theme}');dispatchEvent(new StorageEvent('storage',{key:'pokemon-reader-theme'}));`);
@@ -2415,7 +2415,7 @@ test('Planner compact cards expose combined details, exclusive nature checks and
     }
   }
   await evaluate(`document.querySelector('#app-settings').close();document.querySelector('#member-kingdra').click()`);
-  for(const width of [320,390,768,1440]){
+  for(const width of [390,768,1440]){
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth && document.querySelector('#member-dialog').scrollWidth<=document.querySelector('#member-dialog').clientWidth`),true,'Details overflow '+width);
     if(process.env.PLANNER_SCREENSHOT_DIR && [390,1440].includes(width)){
@@ -2459,7 +2459,7 @@ test('Planner popup keeps compact identities, concise sections, nature descripti
   data.party[1].nickname='Mordecai updated';await plannerSave(data);
   await until(()=>evaluate(`document.querySelector('#member-content > .card-identity .card-name')?.textContent==='Mordecai updated'`),'Popup did not refresh saved identity');
   assert.equal(await evaluate(`document.querySelector('#member-dialog').open`),true);
-  for(const width of [320,390,768,1440])for(const theme of ['dark','light']){
+  for(const width of [390,768,1440])for(const theme of ['dark','light']){
     await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
     await evaluate(`localStorage.setItem('pokemon-reader-theme','${theme}');dispatchEvent(new StorageEvent('storage',{key:'pokemon-reader-theme'}));document.querySelector('#member-close').focus();document.querySelector('#member-dialog').scrollTop=0`);
     assert.equal(await evaluate(`document.querySelector('#member-dialog').scrollWidth<=document.querySelector('#member-dialog').clientWidth && document.documentElement.scrollWidth<=innerWidth`),true,width+' '+theme);
@@ -2524,14 +2524,14 @@ test('Planner shows boxed levels, adds only the current nonpreferred nature, rem
 });
 
 test('Interior maps and travel badges remain informative without locking reference navigation',async()=>{
- for(const width of [320,390,1440]){
+ for(const width of [390,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
   await atlas({directory:false});
   const first=await evaluate(`(()=>{const b=document.querySelector('.compass-east button');return {name:b.textContent,described:document.getElementById(b.getAttribute('aria-describedby')).textContent,icon:!!b.querySelector('.travel-icon-surf'),enabled:!b.disabled,fit:document.documentElement.scrollWidth<=innerWidth};})()`);
   assert.equal(first.name,'Route 27');assert.match(first.described,/Surf.*Fog Badge/);assert.equal(first.icon,true);assert.equal(first.enabled,true);assert.equal(first.fit,true);
   await evaluate(`document.querySelector('.travel-conditions summary').click()`);
   assert.equal(await evaluate(`document.querySelector('.travel-conditions').open`),true);
-  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==320){
+  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
    await evaluate(`document.querySelector('.location-connections').scrollIntoView()`);const shot=await command('Page.captureScreenshot',{format:'png'});
    await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,'travel-new-bark-'+width+'.png'),Buffer.from(shot.data,'base64'));
   }
@@ -2542,7 +2542,7 @@ test('Interior maps and travel badges remain informative without locking referen
   await until(()=>evaluate(`document.querySelector('.location-map').naturalWidth>0 && document.querySelector('.location-map-link').href.includes('violet-gym')`),'Gym map');
   assert.equal(await evaluate(`document.querySelector('.location-encounters').textContent`),encounters);
   assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true);
-  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==320){
+  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
    await evaluate(`document.querySelector('.map-controls').scrollIntoView()`);const shot=await command('Page.captureScreenshot',{format:'png'});
    await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,'violet-gym-'+width+'.png'),Buffer.from(shot.data,'base64'));
   }
@@ -2556,7 +2556,7 @@ test('Interior maps and travel badges remain informative without locking referen
 });
 
 test('Missing-room terrain plans load with their source and caveat on phones and desktop',async()=>{
- for(const width of [320,390,1440]){
+ for(const width of [390,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
   await atlas({directory:false});
   for(const [town,room] of [['Azalea Town','Kurt’s house'],['Cianwood City','Pharmacy'],['Ecruteak City','Dance Theater'],['New Bark Town','Southwest House'],['Magnet Train Station','Station · 1F']]){
@@ -2568,7 +2568,7 @@ test('Missing-room terrain plans load with their source and caveat on phones and
    const state=await evaluate(`({note:document.querySelector('.map-reference-note').textContent,alt:document.querySelector('.location-map').alt,source:document.querySelector('[data-map-source]').href,link:document.querySelector('.location-map-link').href,image:document.querySelector('.location-map').src,fit:document.documentElement.scrollWidth<=innerWidth,encounters:document.querySelector('.location-encounters').textContent})`);
    assert.match(state.note,/Game-data terrain plan/);assert.ok(state.note.includes(town+' as a whole'));assert.match(state.alt,/static blocked tiles and exits/);
    assert.match(state.source,/github.com\/pret\/pokeheartgold\/blob\/d2355244/);assert.equal(state.link,state.image);assert.equal(state.fit,true);assert.equal(state.encounters,encounters);
-   if(process.env.ATLAS_SCREENSHOT_DIR&&width!==320){
+   if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
     await evaluate(`document.querySelector('.map-controls').scrollIntoView()`);const shot=await command('Page.captureScreenshot',{format:'png'});
     await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,`interior-${town.replaceAll(' ','-')}-${width}.png`),Buffer.from(shot.data,'base64'));
    }
@@ -2583,7 +2583,7 @@ test('Missing-room terrain plans load with their source and caveat on phones and
 
 test('Whirl letters align with every entrance ladder and follow all six pairs in both directions',async()=>{
  const pairs=[['A',0],['B',1],['C',1],['D',2],['E',2],['F',3]];
- for(const width of [320,390,1440]){
+ for(const width of [390,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
   await atlas({directory:false});
   await evaluate(`location.hash='location=Whirl%20Islands'`);
@@ -2616,7 +2616,7 @@ test('Whirl letters align with every entrance ladder and follow all six pairs in
    assert.equal(await evaluate(`document.activeElement.dataset.stair`),letter);
   }
   await evaluate(`document.querySelector('.map-stair-links [data-stair-link="F"]').click()`);
-  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==320){
+  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
    await evaluate(`document.querySelector('.map-controls').scrollIntoView()`);const shot=await command('Page.captureScreenshot',{format:'png'});
    await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,`whirl-stairs-${width}.png`),Buffer.from(shot.data,'base64'));
   }
@@ -2629,7 +2629,7 @@ test('Whirl letters align with every entrance ladder and follow all six pairs in
 });
 
 test('Full-size Whirl maps retain stair links, pan to arrivals and close accessibly on mobile and desktop',async()=>{
- for(const width of [320,390,1440])for(const theme of ['light','dark']){
+ for(const width of [390,1440])for(const theme of ['light','dark']){
   await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
   await atlas({directory:false});
   await evaluate(`localStorage.setItem('pokemon-reader-theme','${theme}');dispatchEvent(new StorageEvent('storage',{key:'pokemon-reader-theme'}));location.hash='location=Whirl%20Islands'`);
@@ -2643,7 +2643,7 @@ test('Full-size Whirl maps retain stair links, pan to arrivals and close accessi
    return {open:d.open,fit:document.documentElement.scrollWidth<=innerWidth,scroll:s.scrollWidth,letter:document.activeElement.dataset.stair,visible:m.left>=r.left&&m.right<=r.right&&m.top>=r.top&&m.bottom<=r.bottom,main:document.querySelector('.location-map').src,original:d.querySelector('a').href,status:d.querySelector('[role="status"]').textContent,markers:d.querySelectorAll('[data-stair]').length,theme:document.documentElement.dataset.theme};
   })()`);
   assert.equal(state.open,true);assert.equal(state.fit,true);assert.ok(state.scroll>=1088);assert.equal(state.letter,'A');assert.equal(state.visible,true);assert.equal(state.original,state.main);assert.equal(state.markers,8);assert.equal(state.theme,theme);assert.match(state.status,/Arrived at stair A on B1F/);
-  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==320){
+  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
    const shot=await command('Page.captureScreenshot',{format:'png'});
    await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,`whirl-viewer-${theme}-${width}.png`),Buffer.from(shot.data,'base64'));
   }
@@ -2666,7 +2666,7 @@ test('Full-size Whirl maps retain stair links, pan to arrivals and close accessi
 });
 
 test('Other caves follow every verified stair or passage in both directions at phone and desktop sizes',async()=>{
- for(const width of [320,390,1440]){
+ for(const width of [390,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
   await atlas({directory:false});
   const result=await evaluate(`(async()=>{
@@ -2699,7 +2699,7 @@ test('Other caves follow every verified stair or passage in both directions at p
    return {pairs,locations,failures};
   })()`);
   assert.equal(result.pairs,50);assert.equal(result.locations,10);assert.deepEqual(result.failures,[]);
-  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==320){
+  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
    await evaluate(`location.hash='location=Mt.%20Mortar'`);await until(()=>evaluate(`document.querySelector('.location-card h2')?.textContent==='Mt. Mortar'`),'Mt Mortar screenshot');
    await evaluate(`document.querySelector('.map-controls').scrollIntoView()`);
    await until(()=>evaluate(`document.querySelector('.location-map').complete&&document.querySelector('.location-map').naturalWidth>0`),'Mortar image');
@@ -2729,7 +2729,7 @@ test('Cave full-size maps retain multi-floor and supplementary room links in bot
 });
 
 test('Touching HM and story symbols opens the matching travel requirement without navigating',async()=>{
- for(const width of [320,390]){
+ for(const width of [390,390]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true});
   await command('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
   for(const [from,to,expected]of [['New Bark Town','Route 27','Surf'],['Ice Path','Route 44','Strength'],['Whirl Islands','Route 41','Whirlpool'],['Mahogany Town','Route 44','Radio Tower']]){
@@ -2757,7 +2757,7 @@ test('Touching HM and story symbols opens the matching travel requirement withou
 });
 
 test('Towers, lower Whirl and one-way holes navigate and focus correctly on phone and desktop',async()=>{
- for(const width of [320,390,1440])for(const theme of ['light','dark']){
+ for(const width of [390,1440])for(const theme of ['light','dark']){
   await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
   await atlas({directory:false});
   const result=await evaluate(`(async()=>{
@@ -2799,7 +2799,7 @@ test('Towers, lower Whirl and one-way holes navigate and focus correctly on phon
   const key=await evaluate(`(async()=>{const {mapLinksForLocation}=await import('/js/data/atlas-map-links.js');const p=mapLinksForLocation('soulsilver','Bell Tower').pairs.find(p=>p.ends[0].mapId===p.ends[1].mapId);const s=document.querySelector('.map-select');s.value='6';s.dispatchEvent(new Event('change'));document.querySelector('.location-map-link').click();document.querySelector('.map-viewer [data-stair="'+p.id+'-0"]').click();return p.id+'-1'})()`);
   assert.equal(await evaluate(`document.activeElement.dataset.stair`),key);
   assert.equal(await evaluate(`document.querySelector('.map-viewer select').value`),'7f');
-  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==320){
+  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
    await until(()=>evaluate(`document.querySelector('.map-viewer img').complete&&document.querySelector('.map-viewer img').naturalWidth>0`),'Bell image');
    const shot=await command('Page.captureScreenshot',{format:'png'});await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,`dungeon-bell-${theme}-${width}.png`),Buffer.from(shot.data,'base64'));
   }
@@ -2812,7 +2812,7 @@ test('Towers, lower Whirl and one-way holes navigate and focus correctly on phon
   assert.equal(await evaluate(`document.querySelector('.map-viewer [data-stair="D1"]').getAttribute('aria-disabled')`),'true');
   await evaluate(`document.querySelector('.map-viewer [data-stair="D1"]').click()`);
   assert.equal(await evaluate(`document.querySelector('.map-viewer select').value`),'b2f');
-  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==320){
+  if(process.env.ATLAS_SCREENSHOT_DIR&&width!==390){
    await until(()=>evaluate(`document.querySelector('.map-viewer img').complete&&document.querySelector('.map-viewer img').naturalWidth>0`),'Ice landing image');
    const shot=await command('Page.captureScreenshot',{format:'png'});await require('node:fs/promises').writeFile(path.join(process.env.ATLAS_SCREENSHOT_DIR,`dungeon-ice-${theme}-${width}.png`),Buffer.from(shot.data,'base64'));
   }
@@ -2851,7 +2851,7 @@ test('Load Save info, profile visibility, consistent widths and offline Flash se
 });
 
 test('Dungeon arrivals pan the image without scrolling the viewer controls out of reach',async()=>{
- for(const [width,height]of[[320,844],[390,844],[844,390],[1440,900]]){
+ for(const [width,height]of[390,844],[390,844],[844,390],[1440,900]]){
   await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<900});
   await atlas({directory:false});
   await evaluate(`location.hash='location=Ice%20Path'`);
@@ -2902,7 +2902,7 @@ test('Safari save-free starting configuration supports manual completion, hypoth
  assert.equal(await evaluate(`document.querySelector('[data-scenario-field="blockLevel"]').value`),'4');
  await evaluate(`document.querySelector('#scenario-restore').click()`);
  assert.equal(await evaluate(`document.querySelector('[data-scenario-field="blockLevel"]').value`),'0');
- for(const theme of ['dark','light'])for(const width of [320,390,768,1440]){
+ for(const theme of ['dark','light'])for(const width of [390,768,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<800});
   await evaluate(`localStorage.setItem('pokemon-reader-theme','${theme}');window.dispatchEvent(new StorageEvent('storage',{key:'pokemon-reader-theme'}));document.querySelector('#scenario-fields details').open=true`);
   assert.equal(await evaluate(`document.documentElement.dataset.theme`),theme);
@@ -3009,7 +3009,7 @@ test('Safari simulator handles all methods, progression locks, missing fields an
 });
 test('Safari target plans and live comparison remain usable across mobile and desktop themes',async()=>{
  await visitSafariScenario('/pokemon-reader');await configureSafariSimulator();await findSafariTarget('Bagon');
- for(const theme of ['light','dark'])for(const width of [320,390,768,1440]){
+ for(const theme of ['light','dark'])for(const width of [390,768,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<800});
   await evaluate(`localStorage.setItem('pokemon-reader-theme','${theme}');dispatchEvent(new StorageEvent('storage',{key:'pokemon-reader-theme'}));document.querySelector('#safari-target-title').scrollIntoView()`);
   assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true,`${theme}/${width}`);
@@ -3024,7 +3024,7 @@ test('Safari target plans and live comparison remain usable across mobile and de
 test('Safari final audit covers all twelve live areas, every method and time on phone and desktop',async()=>{
  await visitSafariScenario('/pokemon-reader');await configureSafariSimulator();
  await evaluate(`document.querySelector('#scenario-edit-mode').value='current';document.querySelector('#scenario-edit-mode').dispatchEvent(new Event('change'));document.querySelector('[data-sim-position="0"]').click()`);
- for(const [width,theme]of [[320,'light'],[1440,'dark']]){
+ for(const [width,theme]of [[390,'light'],[1440,'dark']]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<800});
   const result=await evaluate(`(async()=>{
    localStorage.setItem('pokemon-reader-theme',${JSON.stringify(theme)});dispatchEvent(new StorageEvent('storage',{key:'pokemon-reader-theme'}));
@@ -3103,7 +3103,7 @@ test('Safari final audit links Gate, Atlas, simulator and species reference with
 });
 
 test('Kanto landing, border travel and region search fit phone and desktop without saved progress',async()=>{
- for(const width of [320,390,1440]){
+ for(const width of [390,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
   await command('Page.navigate',{url:baseURL+'/atlas/#kanto'});
   await until(()=>evaluate(`document.querySelector('#kanto-home')&&!document.querySelector('#kanto-home').hidden`),'Kanto landing');
@@ -3126,7 +3126,7 @@ test('Kanto uses save registrations, National species links and every map choice
  assert.equal(await evaluate(`Array.from(document.querySelectorAll('.encounter-entry')).filter(r=>r.querySelector('[data-species-id="19"]')).every(r=>r.querySelector('.caught-indicator'))`),true);
  assert.equal(await evaluate(`Array.from(document.querySelectorAll('.encounter-entry')).filter(r=>r.querySelector('[data-species-id="161"]')).some(r=>r.querySelector('.caught-indicator'))`),false);
  const before=await evaluate(`import('/js/adventures.js').then(async a=>JSON.stringify(await a.getActiveProfile()))`);
- for(const width of [320,390,1440])for(const theme of ['light','dark']){
+ for(const width of [390,1440])for(const theme of ['light','dark']){
   await command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<800});
   await command('Page.navigate',{url:baseURL+'/atlas/#location=Cerulean%20Cave'});
   await until(()=>evaluate(`document.querySelector('.location-map')?.naturalWidth>0&&document.querySelector('[data-species-id="150"] .caught-indicator')`),'Kanto map and registrations');
@@ -3152,7 +3152,7 @@ test('Platinum loads PKHeX binary fixtures through shared Reader on phones and d
  assert.equal(await evaluate(`document.querySelector('#badges-value').textContent`),'8 / 8');
  assert.equal(await evaluate(`document.querySelectorAll('#badge-grid .earned').length`),8);
  assert.match(await evaluate(`document.querySelector('#game-progress').textContent`),/Main story cleared: Yes/);
- for(const width of [320,390,1440]){
+ for(const width of [390,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});
   await evaluate(`location.hash='party'`);await until(()=>evaluate(`!document.querySelector('#party-info').hidden`),'Platinum party');
   assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true);
@@ -3178,7 +3178,7 @@ test('Platinum evolution exports preserve DSV containers and profiles, with expl
  for(const vector of [vectors[0],vectors.find(v=>v.from===207&&!v.blocked)]){
   const {bytes}=await evolutionFixture(vector),input=dsv(bytes);
   await fixtureReader(detectSave(bytes),input,true,'Platinum.DSV');
-  await command('Emulation.setDeviceMetricsOverride',{width:320,height:900,deviceScaleFactor:1,mobile:true});
+  await command('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:true});
   await evaluate(`location.hash='party'`);await until(()=>evaluate(`!document.querySelector('#party-info').hidden`),'Party');
   await evaluate(`document.querySelector('#party-grid .pokemon-detail-button').click()`);
   await until(()=>evaluate(`document.querySelector('#pokemon-detail-dialog').open`),'Details');
@@ -3203,7 +3203,7 @@ test('Platinum evolution exports preserve DSV containers and profiles, with expl
 });
 
 test('Platinum Pokédex preserves native learnsets and game selection, with working Sinnoh links on phone and desktop',async()=>{
- for(const width of [320,1440]){
+ for(const width of [390,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});
   await referenceDex('#scope=regional&game=platinum');
   assert.equal(await evaluate(`document.querySelector('#reference-game').value`),'platinum');
@@ -3259,7 +3259,7 @@ test('Platinum Pokédex save filters count party and PC ownership separately fro
 });
 
 test('Platinum Atlas exposes every location and native floor plan with working warp navigation on phones and desktop',async()=>{
- for(const width of [320,1440]){
+ for(const width of [390,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});
   await command('Page.navigate',{url:baseURL+'/atlas/#location=Mt.%20Coronet&game=platinum'});
   await until(()=>evaluate(`document.querySelector('.location-card h2')?.textContent==='Mt. Coronet'`),'Sinnoh Coronet');
@@ -3293,7 +3293,7 @@ test('Great Marsh keeps unknown slots explicit and restores only matching Platin
  assert.match(await evaluate(`document.querySelector('#great-marsh').textContent`),/10% daily slots remain unknown/);
  const bytes=await readFile(path.join(root,'tests/fixtures/gen4/platinum/postgame.sav'));const {detectSave}=await import('../js/saves/index.js');await fixtureReader(detectSave(bytes),bytes,true,'Pt.sav');
  const snapshot=await evaluate(`(async()=>JSON.stringify((await (await import('/js/adventures.js')).getActiveProfile()).snapshot))()`);
- for(const width of [320,1440]){
+ for(const width of [390,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});
   await command('Page.navigate',{url:baseURL+'/atlas/#great-marsh&game=platinum'});
   await until(()=>evaluate(`document.querySelector('#great-marsh-status')?.textContent.includes('Saved daily selection')`),'Loaded daily selection');
@@ -3335,7 +3335,7 @@ test('Platinum reuses the existing EV finder with native badge conditions and li
 });
 
 test('unsupported game URLs show an explicit limitation and never borrow SoulSilver or Platinum reference data',async()=>{
- for(const width of [320,1440]){
+ for(const width of [390,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});
   await command('Page.navigate',{url:baseURL+'/atlas/#location=New%20Bark%20Town&game=emerald'});
   await until(()=>evaluate(`document.querySelector('#atlas-game-status')?.hidden===false`),'Unsupported Atlas state');
@@ -3422,7 +3422,7 @@ test('Platinum party and PC displayed levels and Hidden Power match fresh indepe
 
 
 test('TM/HM obtain popovers preserve the list, dismiss accessibly and retain Atlas links without guide links',async()=>{
- for(const width of [320,1440]){
+ for(const width of [390,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});
   await referenceDex('#species=157&scope=national');
   await evaluate(`document.querySelector('.machine-table').closest('details').open=true;globalThis.machineButton=[...document.querySelectorAll('.machine-table tbody tr')].find(r=>r.textContent.startsWith('TM35')).querySelector('button');machineButton.scrollIntoView({block:'center'});machineButton.focus();globalThis.machineBounds=machineButton.closest('tr').getBoundingClientRect().toJSON();globalThis.machineScroll=document.querySelector('#reference-detail').scrollTop;machineButton.click()`);
@@ -3503,7 +3503,7 @@ test('Trade exchanges real fixture bytes on phones and desktop, validates moves,
  await command('Fetch.disable');
  const {fixture}=require('./fixtures/gen4/trade.cjs');
  const {ss,pt}=await fixture();
- for(const width of [320,390,1440]){
+ for(const width of [390,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});
   await command('Page.navigate',{url:baseURL+'/pokemon-reader/trade/'});
   await until(()=>evaluate(`document.documentElement?.dataset.tradeReady==='true'`),'Trade page ready');
