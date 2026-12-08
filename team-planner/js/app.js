@@ -3,7 +3,9 @@ import { PLATINUM_POKEDEX } from '../../js/data/games/platinum/pokedex-reference
 import { gameProfile } from '../../js/saves/profiles.js';
 import { hgssSprite, typeBadges } from '../../js/species-presentation.js';
 import { EV_KEYS } from '../../js/planner-save.js';
-import { listProfiles, getActiveProfile, selectProfile, clearActiveProfile, subscribeAdventureChanges } from '../../js/adventures.js';
+import { detectSave } from '../../js/saves/index.js';
+import { loadEmulatorCartridgeSave } from '../../js/emulator-save.js';
+import { createSnapshot, persistSnapshot, listProfiles, getActiveProfile, selectProfile, clearActiveProfile, subscribeAdventureChanges } from '../../js/adventures.js';
 import { initializePlanners, listPlanners, storePlanner, choosePlanner, preferredPlanner } from '../../js/planner-store.js';
 import { defaultProgress, defaultGoals, newPlanner, normalizeProgress, memberProgress, reconcilePlanner, savedPokemon, linkPokemon, importPlannerBackup, speciesName, natureName, moveName } from '../../js/planner-model.js';
 
@@ -335,6 +337,37 @@ function showPlannerTab(name) {
     panel.hidden=panel.id!=='panel-'+selected.dataset.tab;panel.classList.toggle('active',!panel.hidden);
   }
 }
+async function loadEmulatorSaveIfRequested() {
+  const params = new URLSearchParams(location.search);
+  if (params.get('source') !== 'emulator') return;
+
+  $('#planner-context').textContent = 'Loading the current Emulator cartridge save…';
+  try {
+    const romHash = params.get('romHash');
+    const gameCode = params.get('gameCode');
+    const expectedGame = gameCode === 'IPGE' ? 'soulsilver' : gameCode === 'CPUE' ? 'platinum' : null;
+    if (!expectedGame) throw new Error('This Emulator cartridge is not a supported Planner game. SoulSilver and Platinum are supported.');
+
+    const saved = await loadEmulatorCartridgeSave(romHash);
+    if (!saved) throw new Error('No cartridge save exists yet. Save normally in the game, then open Planner again.');
+
+    const parsed = detectSave(saved.bytes);
+    if (!parsed.valid || parsed.gameId !== expectedGame) {
+      throw new Error('The latest cartridge save did not pass Reader validation for the loaded game.');
+    }
+
+    const snapshot = createSnapshot(parsed, `emulator-${expectedGame}.sav`, new Date().toISOString());
+    const updated = await persistSnapshot(snapshot);
+    await refreshContext();
+    const recovery = saved.recovered ? ' A previous checksum-valid copy was used.' : '';
+    $('#planner-context').textContent = `Loaded ${updated.snapshot.trainer.name}'s ${gameProfile(expectedGame).shortName} save directly from Emulator. All Planner tabs now use this Adventure Profile.${recovery}`;
+    message('Cartridge save loaded from Emulator');
+  } catch (error) {
+    $('#planner-context').textContent = `Could not load the Emulator cartridge save: ${error.message}`;
+    message('Emulator save was not loaded. Existing Planner data was preserved.');
+  }
+}
+
 function routePlannerTab(){showPlannerTab(location.hash.slice(1));}
 for(const button of tabs) {
   button.addEventListener('click',()=>{
@@ -386,7 +419,7 @@ window.addEventListener('focus',scheduleRefresh);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')scheduleRefresh();});
 subscribeAdventureChanges(scheduleRefresh);
 run(async()=>{
-  try{await initializePlanners();await refreshContext();}
+  try{await initializePlanners();await refreshContext();await loadEmulatorSaveIfRequested();}
   catch(error){
     persistent=false;profile=null;profiles=[];
     let state=defaultProgress();try{const raw=localStorage.getItem('pokemon-reader-soulsilver-team-planner-v1');if(raw)state=normalizeProgress(JSON.parse(raw));}catch{}
