@@ -18117,7 +18117,7 @@
   "generator": "scripts/audit-atlas.mjs",
   "referenceInventorySha256": "7435df68355e128b271defcb787b6e86c8e7256c55fda7aeeb5a246e4c47a90f",
   "inputSha256": {
-    ".github/workflows/atlas-validation.yml": "7000ab6c689bf24e38b8d5c4648e8a414e6c329dae1e0404cdb262a0b3acc8ae",
+    ".github/workflows/atlas-validation.yml": "bee4ad73fa0761c181572e63f7bf0b4eec6f9014f686e6be8823ea6e588e2c09",
     "atlas/index.html": "ff06bc3fe985e8a52c750d37665cf41d7eb87f032b2e176bea989a1efcaa71c2",
     "css/app-shell.css": "71dca1fde23e9c5f28e6e35ea6fd862e632ce9d11d2ee1a8fc18f19fa895a27c",
     "css/pokedex.css": "2cc9abe68bdab2ebb3946e54905aa8e334ed40cd651f1edf97272264ea9f2f09",
