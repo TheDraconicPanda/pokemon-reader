@@ -1,3 +1,4 @@
+# Trigger a fresh GitHub Pages deployment after the previous queued runs were cancelled.
 name: Atlas coverage and integrity
 on:
   push:
@@ -27,7 +28,7 @@ jobs:
         run: npm test
       - name: Regenerate Atlas coverage and validate this CI run
         run: npm run validate:atlas
-      - name: Commit regenerated Atlas coverage report
+      - name: Commit regenerated Atlas coverage
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         env:
           PR_BRANCH: ${{ github.event.pull_request.head.ref }}
