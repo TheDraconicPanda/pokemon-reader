@@ -1,12 +1,10 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
-import { createRequire } from 'node:module';
 import { detectSave } from '../js/saves/index.js';
 import { syntheticSave } from '../tests/fixtures/soulsilver.cjs';
 import { save as leafGreenSave } from '../tests/fixtures/gen3.cjs';
 
-const require = createRequire(import.meta.url);
 const platinumBytes = new Uint8Array(readFileSync(new URL('../tests/fixtures/gen4/platinum/middle.sav', import.meta.url)));
 const soulSilver = syntheticSave();
 const leafGreen = leafGreenSave();
