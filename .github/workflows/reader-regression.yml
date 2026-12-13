@@ -42,3 +42,12 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Run all Reader regression tests
         run: npm test
+      - name: Measure save decoding performance
+        run: npm run benchmark:reader
+      - name: Preserve benchmark report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reader-performance-baseline
+          path: work/performance/reader-benchmark.json
+          if-no-files-found: warn
