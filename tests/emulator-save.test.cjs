@@ -2,8 +2,13 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {webcrypto} = require('node:crypto');
 
-const originalIndexedDB = globalThis.indexedDB;
-const originalCrypto = globalThis.crypto;
+const originalIndexedDBDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB');
+const originalCryptoDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'crypto');
+
+function restoreGlobal(name, descriptor) {
+  if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+  else delete globalThis[name];
+}
 
 function makeDatabase(record) {
   return {
@@ -90,12 +95,9 @@ test('rejects a corrupted save and invalid ROM identifiers', async () => {
 });
 
 test.after(() => {
-  if (originalIndexedDB === undefined) delete globalThis.indexedDB;
-  else globalThis.indexedDB = originalIndexedDB;
-  if (originalCrypto === undefined) delete globalThis.crypto;
-  else globalThis.crypto = originalCrypto;
+  restoreGlobal('indexedDB', originalIndexedDBDescriptor);
+  restoreGlobal('crypto', originalCryptoDescriptor);
 });
-
 
 test('accepts ArrayBuffer-backed typed-array views without reading adjacent bytes', async () => {
   const backing = new Uint8Array([99, 1, 2, 3, 88]);
@@ -108,11 +110,21 @@ test('accepts ArrayBuffer-backed typed-array views without reading adjacent byte
 
 test('rejects unsupported browser storage and cryptography APIs clearly', async () => {
   const {loadEmulatorCartridgeSave} = await import('../js/emulator-save.js');
-  globalThis.indexedDB = undefined;
+
+  Object.defineProperty(globalThis, 'indexedDB', {
+    configurable: true,
+    writable: true,
+    value: undefined
+  });
   globalThis.crypto = webcrypto;
   await assert.rejects(loadEmulatorCartridgeSave('f'.repeat(64)), /does not support the secure local save handoff/);
+
   globalThis.indexedDB = {open() { throw new Error('should not be reached'); }};
-  globalThis.crypto = undefined;
+  Object.defineProperty(globalThis, 'crypto', {
+    configurable: true,
+    writable: true,
+    value: undefined
+  });
   await assert.rejects(loadEmulatorCartridgeSave('f'.repeat(64)), /does not support the secure local save handoff/);
 });
 
