@@ -7,6 +7,12 @@ import { save as leafGreenSave } from '../tests/fixtures/gen3.cjs';
 
 const platinumBytes = new Uint8Array(readFileSync(new URL('../tests/fixtures/gen4/platinum/middle.sav', import.meta.url)));
 const soulSilver = syntheticSave();
+soulSilver.bytes[0x7e] = 0x85;
+soulSilver.bytes[0x83] = 0x81;
+soulSilver.bytes[0x81] |= 2;
+soulSilver.bytes[0x12b8 + 4 + 3] = 1;
+soulSilver.bytes[0x12b8 + 4 + 64 + 3] = 1;
+soulSilver.sealBlock(0, 0xF628);
 const leafGreen = leafGreenSave();
 
 const cases = [
