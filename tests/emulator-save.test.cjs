@@ -95,3 +95,32 @@ test.after(() => {
   if (originalCrypto === undefined) delete globalThis.crypto;
   else globalThis.crypto = originalCrypto;
 });
+
+
+test('accepts ArrayBuffer-backed typed-array views without reading adjacent bytes', async () => {
+  const backing = new Uint8Array([99, 1, 2, 3, 88]);
+  const view = backing.subarray(1, 4);
+  installDatabase({current: {bytes: view, hash: await hash(view), at: 789}});
+  const {loadEmulatorCartridgeSave} = await import('../js/emulator-save.js');
+  const result = await loadEmulatorCartridgeSave('e'.repeat(64));
+  assert.deepEqual([...result.bytes], [1, 2, 3]);
+});
+
+test('rejects unsupported browser storage and cryptography APIs clearly', async () => {
+  const {loadEmulatorCartridgeSave} = await import('../js/emulator-save.js');
+  globalThis.indexedDB = undefined;
+  globalThis.crypto = webcrypto;
+  await assert.rejects(loadEmulatorCartridgeSave('f'.repeat(64)), /does not support the secure local save handoff/);
+  globalThis.indexedDB = {open() { throw new Error('should not be reached'); }};
+  globalThis.crypto = undefined;
+  await assert.rejects(loadEmulatorCartridgeSave('f'.repeat(64)), /does not support the secure local save handoff/);
+});
+
+test('rejects records when neither current nor previous snapshot has a valid checksum', async () => {
+  installDatabase({
+    current: {bytes: new Uint8Array([1, 2]), hash: '0'.repeat(64)},
+    previous: {bytes: new Uint8Array([3, 4]), hash: '1'.repeat(64)}
+  });
+  const {loadEmulatorCartridgeSave} = await import('../js/emulator-save.js');
+  await assert.rejects(loadEmulatorCartridgeSave('1'.repeat(64)), /integrity check/);
+});
